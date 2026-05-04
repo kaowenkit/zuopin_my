@@ -1,0 +1,23 @@
+{
+  "batchId": "20251105183838",
+  "timestamp": "2025/11/05-18:38:38",
+  "totalProcessed": 3,
+  "successCount": 0,
+  "errorCount": 3,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 445555,
+      "error": "性別必須是 \"female\" 或 \"male\""
+    },
+    {
+      "sid": 222332,
+      "error": "性別必須是 \"female\" 或 \"male\""
+    },
+    {
+      "sid": 443442,
+      "error": "性別必須是 \"female\" 或 \"male\""
+    }
+  ],
+  "fileName": "batch_20251105183838.xlsx"
+}

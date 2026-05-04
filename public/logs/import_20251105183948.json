@@ -1,0 +1,23 @@
+{
+  "batchId": "20251105183948",
+  "timestamp": "2025/11/05-18:39:48",
+  "totalProcessed": 3,
+  "successCount": 0,
+  "errorCount": 3,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 445555,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    },
+    {
+      "sid": 222332,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    },
+    {
+      "sid": 443442,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    }
+  ],
+  "fileName": "batch_20251105183948.xlsx"
+}

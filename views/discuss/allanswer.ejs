@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>問答區</title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	<style>
+		/* AI 思考气泡动画 */
+		.thinking-bubble {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		background: #e9ecef;
+		padding: 8px 16px;
+		border-radius: 24px;
+		font-size: 14px;
+		color: #495057;
+		width: fit-content;
+		}
+
+		.thinking-bubble .dot {
+		width: 8px;
+		height: 8px;
+		background-color: #6c757d;
+		border-radius: 50%;
+		display: inline-block;
+		animation: bounce 1.4s infinite ease-in-out both;
+		}
+
+		.thinking-bubble .dot:nth-child(1) { animation-delay: -0.32s; }
+		.thinking-bubble .dot:nth-child(2) { animation-delay: -0.16s; }
+
+		@keyframes bounce {
+		0%, 80%, 100% { transform: scale(0); }
+		40% { transform: scale(1); }
+		}
+		:target {
+			background: #fff3cd;
+			transition: 0.5s;
+		}	
+	</style>
+	<!-- 🔥 傳遞後端資料給 JS -->
+	<script id="page-data" type="application/json">
+		<%- JSON.stringify({
+		threadId: no_q,
+		totalComments: D_answers.length
+		}) %>
+  </script>
+
+	<!-- 🔥 AI 功能 JS (defer 確保 DOM 載入後執行) -->
+	<script defer src="/static/js/ai-discuss.js"></script>
+</head>
+
+<body>
+	<%- include('../../temp/header.ejs') %>
+
+		<div id="contents">
+			<div class="clearfix">
+
+				<!-- 側邊欄 -->
+				<div class="sidebar">
+					<ul>
+						<h3><a href='/discuss/question/'>主題 :</a></h3>
+						<div class="box">
+							<img src='/static/uploads/<%= src %>' alt="Img" height="50" width="50" />
+						</div>
+						<a>
+							<%= editor %>
+						</a>
+					</ul>
+					<p>
+						<%= D_q %>
+					</p>
+				</div>
+
+				<!-- 主區 -->
+				<div class="main">
+
+					<h5>回覆 :</h5>
+					<div>
+						<% for(let i=0;i<D_answers.length;i++){ %>
+							<h5>
+								<% if(i<9){ %>
+									<a>0<%= i+1 %></a>
+									<% }else{ %>
+										<a>
+											<%= i+1 %>
+										</a>
+										<% } %>.
+
+											<% if(D_answers[i].sid==sid_s){ %>
+												<a class='del' data-q='<%= D_answers[i].no_q %>'
+													data-a='<%= D_answers[i].no_a %>' title='刪除'>
+													<% }else{ %>
+														<a>
+															<% } %>
+																<%= D_answers[i].editor %>
+														</a>
+							</h5>
+							<p id="comment-<%= i+1 %>">
+								<%= D_answers[i].answer %>
+							</p>
+							<hr />
+							<% } %>
+					</div>
+
+					<!-- 🤖 AI整理區 -->
+					<div id="ai-summary-box"
+						style="margin-top:30px;padding:15px;background:#f1f8ff;border:1px solid #cce5ff;border-radius:10px;">
+						<h4 style="color:#007bff;">🤖 AI重點整理</h4>
+						<div id="ai-summary-content" style="white-space:pre-line;line-height:1.6;">
+							⏳ AI整理中...
+						</div>
+						<div id="ai-summary-stats" style="margin-top:10px;font-size:0.9em;color:#666;"></div>
+					</div>
+
+					<!-- 刪除回覆功能 -->
+					<script src="/static/js/jquery-3.7.1.min.js"></script>
+					<script>
+						$('.del').click(function () {
+							if (confirm("確認撤回回覆嗎 ?")) {
+								let no_q = $(this).data('q');
+								let no_a = $(this).data('a');
+								window.location.href = '/discuss/del/' + no_q + '/' + no_a;
+							}
+						});
+					</script>
+
+					<!-- 回覆表單 -->
+					<h2>我要回覆 :</h2>
+					<form method='post' class='messagea'>
+						<textarea name='answer' class='messagea' style='border:none;'
+							placeholder='請輸入回覆'></textarea><br />
+						<input type="submit" class="subscribe" value='回覆' />
+					</form>
+
+					<hr style="margin:30px 0;border-top:2px dashed #ccc;">
+
+					<!-- 🤖 AI聊天區 -->
+					<h2>🤖 討論區 AI 助手</h2>
+					<p><small>我會根據本帖內容與留言回答，不會亂編。</small></p>
+
+					<div id="ai-chat-window"
+						style="border:1px solid #aaa;background:#f9f9f9;height:300px;overflow-y:auto;padding:10px;border-radius:8px;margin-bottom:10px;">
+						<div><strong>🤖 AI：</strong> 你好！請問你想了解什麼？</div>
+					</div>
+
+					<div style="display:flex;gap:10px;">
+						<textarea id="ai-question" rows="2"
+							style="flex:1;padding:8px;border-radius:6px;border:1px solid #ccc;"
+							placeholder="輸入你的問題..."></textarea>
+						<button id="ask-ai"
+							style="padding:0 20px;background:#007bff;color:white;border:none;border-radius:6px;cursor:pointer;">
+							提問
+						</button>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<%- include('../../temp/foot.ejs') %>
+</body>
+</html>

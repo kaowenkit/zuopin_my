@@ -1,0 +1,23 @@
+{
+  "batchId": "20251027233610",
+  "timestamp": "2025/10/27-23:36:10",
+  "totalProcessed": 3,
+  "successCount": 3,
+  "errorCount": 0,
+  "successUsers": [
+    {
+      "sid": 333334,
+      "name": "sexsname"
+    },
+    {
+      "sid": 666667,
+      "name": "hhgg"
+    },
+    {
+      "sid": 555555,
+      "name": "kaoxiao"
+    }
+  ],
+  "errorUsers": [],
+  "fileName": "batch_20251027233610.xlsx"
+}

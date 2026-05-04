@@ -1,0 +1,28 @@
+{
+  "batchId": "20251108235852",
+  "timestamp": "2025/11/08-23:58:52",
+  "totalProcessed": 4,
+  "successCount": 3,
+  "errorCount": 1,
+  "successUsers": [
+    {
+      "sid": 555552,
+      "name": "kaoWan-lin"
+    },
+    {
+      "sid": 555553,
+      "name": "KaoYi-jun"
+    },
+    {
+      "sid": 555551,
+      "name": "HuangMing-wei"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 1555556,
+      "error": "sid 必須是6位純整數 !"
+    }
+  ],
+  "fileName": "batch_20251108235852.xlsx"
+}

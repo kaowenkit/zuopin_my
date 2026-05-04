@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Update_Office</title>
+	<!-- base:css -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+	<!-- endinject --> 
+	<!-- plugin css for this page -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+	<!-- End plugin css for this page -->
+	<!-- inject:css -->
+	<link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+	<!-- endinject -->
+	<link rel="shortcut icon" href="/static/images/logo1.svg" />
+</head>
+<body>
+	<%- include('./../../temp/admin/header.ejs') %>
+	<%- include('./../../temp/admin/sliderbar.ejs') %>
+<!-- ------------------------------------------------------------------------------------------------------------------ -->
+	<div class="col-md-4 grid-margin stretch-card">
+		<div class="table-responsive">
+			<h2 class="card-title">Update_Office</h2>
+			<form style='margin:1% 5% 2% 5%;' action='' method='post' enctype="multipart/form-data">							
+				編號sid : <input class='form-control' type='text' value='<%= offices.sid %>' readonly="true" /><br/>
+				姓名 : <input class='form-control' type='text' name='username' value='<%= offices.username %>' /><br/>
+				姓氏 : <input class='form-control' type='text' name='usernamel' value='<%= offices.usernamel %>' /><br/>
+				密碼 : <input class='form-control' type='text' name='password' value='<%= offices.password %>' readonly="true" /><br/>
+				性別 :  <input type='radio' name='sex' value='male' <% if(offices.sex=='male'){ %> checked <% } %>/>男性		<input type='radio' style='margin-left:8px;' name='sex' value='female' <% if(offices.sex=='female'){ %> checked <% } %> />女性<br/><br/>
+				年齡 : <input class='form-control' type='text' name='age' value='<%= offices.age %>' /><br/>
+				<label>jub:</label>
+						<select class="form-control"  style='width:auto;' name="jub">
+						  <option value="A" <% if(offices.jub=="A"){ %> selected <% } %> >特級指導</option>
+						  <option value="B" <% if(offices.jub=="B"){ %> selected <% } %> >高級夥伴</option>
+						  <option value="C" <% if(offices.jub=='C'){ %> selected <% } %> >中級夥伴</option>
+						  <option value="D" <% if(offices.jub=="D"){ %> selected <% } %> >基礎夥伴</option>
+						</select><br/><br/>
+				新增時間 : <input class='form-control' type='text' value='<%= offices.createdAt %>'  readonly="true" /><br/>
+				修改頭像 : <input class='form-control' style='border:none;' type='file' accept=".jpg,.jpeg,.png,.gif" onchange="validateFile(this)" name='src' value='<%= offices.src %>'/>
+				<div><img style='width:50px;height:50px;' src='/static/uploads/<%= offices.src %>'/></div><br/>
+				<input class='btn btn-primary' type='submit' value='修改' />
+			</form>
+		</div>												
+	</div>
+	<!-- container-scroller -->
+	<!-- base:js -->
+	<script src="/static/vendors/js/vendor.bundle.base.js"></script>
+	<!-- endinject -->
+	<!-- inject:js -->
+	<script src="/static/js/off-canvas.js"></script>
+	<script src="/static/js/hoverable-collapse.js"></script>
+	<script src="/static/js/template.js"></script>
+	<script src="/static/js/settings.js"></script>
+	<script src="/static/js/todolist.js"></script>
+	<!-- endinject -->
+	<script>    
+		function validateFile(input) {
+			const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif'];
+			const fileExt = input.value.split('.').pop().toLowerCase();
+			if (!allowedExtensions.includes('.' + fileExt)) {
+				alert('只支持 JPG, JPEG, PNG 和 GIF 格式的圖片！');
+				input.value = '';
+			}
+		}
+	</script>
+</body>
+</html>

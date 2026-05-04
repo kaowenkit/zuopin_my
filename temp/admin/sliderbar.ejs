@@ -1,0 +1,153 @@
+		<!-- partial -->
+        <!-- partial:partials/_sidebar.html -->
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+			<ul class="nav">
+				<li class="nav-item">
+					<div class="d-flex sidebar-profile">
+						<div class="sidebar-profile-image">
+							<img src="/static/uploads/<%= srcHead %>" alt="image">
+							<!-- <span class="sidebar-status-indicator"></span> -->
+						</div>
+						<div class="sidebar-profile-name">
+							<p class="sidebar-name"><%= username %></p>
+							<p class="sidebar-designation">Welcome</p>
+						</div>
+					</div>
+					<div class="nav-search">
+						<div class="input-group">
+							<input type="text" class="form-control" placeholder="Type to search..." aria-label="search" aria-describedby="search">
+							<div class="input-group-append">
+							<span class="input-group-text" id="search"><i class="typcn typcn-zoom"></i></span>
+							</div>
+						</div>
+					</div>
+					<p class="sidebar-menu-title">Dash menu</p>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/alluser/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">使用者AllUser <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/alloffice/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">會員AllOffice <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/myfamily/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">家人MyFamily <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/allmenu/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">菜單AllMenu <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/allmindiao/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">民調AllMindiao<span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/allnews/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">新聞AllNews <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" href="/admin/allpractices/">
+						<i class="typcn typcn-device-desktop menu-icon"></i>
+						<span class="menu-title">練習AllPractices <span class="badge badge-primary ml-3">New</span></span>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#discuss" aria-expanded="false" aria-controls="discuss">
+						<i class="typcn typcn-briefcase menu-icon"></i>
+						<span class="menu-title">問答區AllDiscuss</span>
+						<i class="typcn typcn-chevron-right menu-arrow"></i>
+					</a>
+					<div class="collapse" id="discuss">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"> <a class="nav-link" href="/admin/question/">主題</a></li>
+							<li class="nav-item"> <a class="nav-link" href="/admin/answer/">回覆</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+						<i class="typcn typcn-briefcase menu-icon"></i>
+						<span class="menu-title">UI Elements</span>
+						<i class="typcn typcn-chevron-right menu-arrow"></i>
+					</a>
+					<div class="collapse" id="ui-basic">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"> <a class="nav-link" href="/admin/button/">Buttons</a></li>
+							<li class="nav-item"> <a class="nav-link" href="/admin/grid/">Grid</a></li>
+							<li class="nav-item"> <a class="nav-link" href="/admin/typography/">Typography</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#form-elements" aria-expanded="false" aria-controls="form-elements">
+						<i class="typcn typcn-film menu-icon"></i>
+						<span class="menu-title">Form elements</span>
+						<i class="menu-arrow"></i>
+					</a>
+					<div class="collapse" id="form-elements">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"><a class="nav-link" href="/admin/form/">form</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#charts" aria-expanded="false" aria-controls="charts">
+						<i class="typcn typcn-chart-pie-outline menu-icon"></i>
+						<span class="menu-title">Charts</span>
+						<i class="menu-arrow"></i>
+					</a>
+					<div class="collapse" id="charts">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"> <a class="nav-link" href="/admin/chart/">Chart</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#tables" aria-expanded="false" aria-controls="tables">
+						<i class="typcn typcn-th-small-outline menu-icon"></i>
+						<span class="menu-title">Tables</span>
+						<i class="menu-arrow"></i>
+					</a>
+					<div class="collapse" id="tables">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"> <a class="nav-link" href="/admin/table/">Basic table</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link" data-toggle="collapse" href="#icons" aria-expanded="false" aria-controls="icons">
+						<i class="typcn typcn-compass menu-icon"></i>
+						<span class="menu-title">Icons</span>
+						<i class="menu-arrow"></i>
+					</a>
+					<div class="collapse" id="icons">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"> <a class="nav-link" href="/admin/icon-themify/">Mdi icons</a></li>
+							<li class="nav-item"> <a class="nav-link" href="/admin/light-box/">Light Box</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+			<ul class="sidebar-legend">
+				<li>
+					<p class="sidebar-menu-title">Category</p>
+				</li>
+				<li class="nav-item"><a href="#" class="nav-link">#Sales</a></li>
+				<li class="nav-item"><a href="#" class="nav-link">#Marketing</a></li>
+				<li class="nav-item"><a href="#" class="nav-link">#Growth</a></li>
+			</ul>
+		</nav>

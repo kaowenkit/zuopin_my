@@ -1,0 +1,18 @@
+{
+  "timestamp": "2025/10/27-22:39:27",
+  "totalProcessed": 2,
+  "successCount": 2,
+  "errorCount": 0,
+  "successUsers": [
+    {
+      "sid": 333334,
+      "name": "sexsname"
+    },
+    {
+      "sid": 666667,
+      "name": "hhgg"
+    }
+  ],
+  "errorUsers": [],
+  "fileName": "202510272239272.xlsx"
+}

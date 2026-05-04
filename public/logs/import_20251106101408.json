@@ -1,0 +1,28 @@
+{
+  "batchId": "20251106101408",
+  "timestamp": "2025/11/06-10:14:08",
+  "totalProcessed": 4,
+  "successCount": 1,
+  "errorCount": 3,
+  "successUsers": [
+    {
+      "sid": 555552,
+      "name": "kaoWan-lin"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 1555556,
+      "error": "sid 必須是6位純整數 !"
+    },
+    {
+      "sid": 555553,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555551,
+      "error": "sid 已存在"
+    }
+  ],
+  "fileName": "batch_20251106101408.xlsx"
+}

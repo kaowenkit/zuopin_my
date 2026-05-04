@@ -1,0 +1,22 @@
+{
+  "watch": [
+    "api/",
+    "routes/",
+    "middleware/",
+    "utils/",
+    "views/",
+    "config/",
+    ".env"
+  ],
+  "ext": "js,json,ejs,env",
+  "ignore": [
+    "node_modules/",
+    "public/",
+    "temp/",
+    "*.log"
+  ],
+  "exec": "node api/index.js",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

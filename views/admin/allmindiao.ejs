@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>All_News</title>
+  <!-- base:css -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+  <!-- endinject --> 
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="/static/images/logo1.svg" />
+  <link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+</head>
+  <body>
+		<%- include('./../../temp/admin/header.ejs') %>
+		<%- include('./../../temp/admin/sliderbar.ejs') %>
+    <div class="col-md-9 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">月度數據統計</h4>
+          <a class="btn btn-primary" href="/admin/addmindiao/" >增加圖表</a><br/>
+          <div class="row">
+            <% for(var i=0; i < data.length; i++) { %>
+              <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card card-statistics">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                      <i class="mdi mdi-chart-bar mr-2"></i>
+                      <%- data[i].chart_name %>
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row text-center">
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Jan</small>
+                        <span class="h6"><%- data[i].jan_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Feb</small>
+                        <span class="h6"><%- data[i].feb_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Mar</small>
+                        <span class="h6"><%- data[i].mar_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Apr</small>
+                        <span class="h6"><%- data[i].apr_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">May</small>
+                        <span class="h6"><%- data[i].may_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Jun</small>
+                        <span class="h6"><%- data[i].jun_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Jul</small>
+                        <span class="h6"><%- data[i].jul_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Aug</small>
+                        <span class="h6"><%- data[i].aug_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Sep</small>
+                        <span class="h6"><%- data[i].sep_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Oct</small>
+                        <span class="h6"><%- data[i].oct_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Nov</small>
+                        <span class="h6"><%- data[i].nov_value %></span>
+                      </div>
+                      <div class="col-3 mb-3">
+                        <small class="text-muted d-block">Dec</small>
+                        <span class="h6"><%- data[i].dec_value %></span>
+                      </div>
+                    </div>
+                    <div class="mt-3 text-center">
+                      <a class="btn btn-sm btn-primary mr-2" href="/mindiao/" target="_blank">
+                        <i class="mdi mdi-chart-line mr-1"></i>圖表
+                      </a>
+                      <a class="btn btn-sm btn-outline-secondary" href="/admin/updmindiao/<%= data[i].id %>">
+                        <i class="mdi mdi-pencil mr-1"></i>編輯
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- ------------------------------------------------------------------------------------------------------------------ -->
+	  <!-- container-scroller -->
+  <!-- base:js -->
+  <script src="/static/vendors/js/vendor.bundle.base.js"></script>
+  <!-- endinject -->
+  <!-- inject:js -->
+  <script src="/static/js/off-canvas.js"></script>
+  <script src="/static/js/hoverable-collapse.js"></script>
+  <script src="/static/js/template.js"></script>
+  <script src="/static/js/settings.js"></script>
+  <script src="/static/js/todolist.js"></script>
+  <!-- endinject -->
+</body>
+</html>

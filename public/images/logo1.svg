@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="160"
+   height="20"
+   viewBox="0 0 129 28"
+   version="1.1"
+   id="svg146"
+   sodipodi:docname="logo1.svg"
+   inkscape:version="1.2.2 (732a01da63, 2022-12-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs150" />
+  <sodipodi:namedview
+     id="namedview148"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="21.100776"
+     inkscape:cx="65.187176"
+     inkscape:cy="14.383357"
+     inkscape:window-width="1920"
+     inkscape:window-height="1005"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g144" />
+  <g
+     fill="none"
+     fill-rule="evenodd"
+     id="g144"
+     transform="matrix(3.6383912,0,0,3.6401943,-2.7508281,-13.883979)">
+    <g
+       id="g142"
+       transform="matrix(1.0655209,0,0,0.76554641,2.8297052,-3.200551)">
+      <circle
+         cx="14"
+         cy="14"
+         r="14"
+         fill="#f2125e"
+         id="circle134" />
+      <g
+         fill="#ffffff"
+         id="g140">
+        <path
+           d="m 6.078,18.861 v -5.267 a 4.544,4.544 0 1 1 9.088,0 v 5.267 H 6.079 Z"
+           opacity="0.428"
+           id="path136" />
+        <path
+           d="m 20.884,9 v 9.811 H 6 Z"
+           id="path138" />
+      </g>
+    </g>
+  </g>
+</svg>

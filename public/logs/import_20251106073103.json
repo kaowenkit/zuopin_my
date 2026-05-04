@@ -1,0 +1,23 @@
+{
+  "batchId": "20251106073103",
+  "timestamp": "2025/11/06-07:31:03",
+  "totalProcessed": 3,
+  "successCount": 0,
+  "errorCount": 3,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 100333,
+      "error": "int is not defined"
+    },
+    {
+      "sid": 223223,
+      "error": "int is not defined"
+    },
+    {
+      "sid": 443443,
+      "error": "int is not defined"
+    }
+  ],
+  "fileName": "batch_20251106073103.xlsx"
+}

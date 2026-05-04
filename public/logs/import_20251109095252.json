@@ -1,0 +1,63 @@
+{
+  "batchId": "20251109095252",
+  "timestamp": "2025/11/09-09:52:52",
+  "totalProcessed": 13,
+  "successCount": 0,
+  "errorCount": 13,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 555555,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555557,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555558,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555559,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555560,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555561,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555565,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555563,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555564,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555562,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555566,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555567,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555568,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    }
+  ],
+  "fileName": "batch_20251109095252.xlsx"
+}

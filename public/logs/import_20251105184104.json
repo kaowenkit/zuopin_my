@@ -1,0 +1,23 @@
+{
+  "batchId": "20251105184104",
+  "timestamp": "2025/11/05-18:41:04",
+  "totalProcessed": 3,
+  "successCount": 3,
+  "errorCount": 0,
+  "successUsers": [
+    {
+      "sid": 445555,
+      "name": "hhhhhh"
+    },
+    {
+      "sid": 222332,
+      "name": "444fff"
+    },
+    {
+      "sid": 443442,
+      "name": "gggrrr"
+    }
+  ],
+  "errorUsers": [],
+  "fileName": "batch_20251105184104.xlsx"
+}

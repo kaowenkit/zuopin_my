@@ -1,0 +1,28 @@
+{
+  "batchId": "20251028042601",
+  "timestamp": "2025/10/28-04:26:01",
+  "totalProcessed": 4,
+  "successCount": 3,
+  "errorCount": 1,
+  "successUsers": [
+    {
+      "sid": 666667,
+      "name": "hhgg"
+    },
+    {
+      "sid": 555555,
+      "name": "kaoxiao"
+    },
+    {
+      "sid": 100004,
+      "name": "kaoWan-lin"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 333334,
+      "error": "年齡必須是合理的數字"
+    }
+  ],
+  "fileName": "batch_20251028042601.xlsx"
+}

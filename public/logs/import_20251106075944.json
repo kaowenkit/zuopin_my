@@ -1,0 +1,23 @@
+{
+  "batchId": "20251106075944",
+  "timestamp": "2025/11/06-07:59:44",
+  "totalProcessed": 3,
+  "successCount": 0,
+  "errorCount": 3,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 445555.5,
+      "error": "sid 必須是6位純整數 !"
+    },
+    {
+      "sid": 222332,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 443442,
+      "error": "sid 已存在"
+    }
+  ],
+  "fileName": "batch_20251106075944.xlsx"
+}

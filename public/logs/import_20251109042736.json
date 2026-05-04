@@ -1,0 +1,63 @@
+{
+  "batchId": "20251109042736",
+  "timestamp": "2025/11/09-04:27:36",
+  "totalProcessed": 13,
+  "successCount": 13,
+  "errorCount": 0,
+  "successUsers": [
+    {
+      "sid": 555555,
+      "name": "snamesname"
+    },
+    {
+      "sid": 555557,
+      "name": "gggg"
+    },
+    {
+      "sid": 555558,
+      "name": "xiaoxiao"
+    },
+    {
+      "sid": 555559,
+      "name": "Wan-linWan-lin"
+    },
+    {
+      "sid": 555560,
+      "name": "vvvvvv"
+    },
+    {
+      "sid": 555561,
+      "name": "gggg"
+    },
+    {
+      "sid": 555565,
+      "name": "xiaoxiao"
+    },
+    {
+      "sid": 555563,
+      "name": "Wan-linWan-lin"
+    },
+    {
+      "sid": 555564,
+      "name": "vvvvvv"
+    },
+    {
+      "sid": 555562,
+      "name": "gggg"
+    },
+    {
+      "sid": 555566,
+      "name": "xiaoxiao"
+    },
+    {
+      "sid": 555567,
+      "name": "Wan-linWan-lin"
+    },
+    {
+      "sid": 555568,
+      "name": "vvvvvv"
+    }
+  ],
+  "errorUsers": [],
+  "fileName": "batch_20251109042736.xlsx"
+}

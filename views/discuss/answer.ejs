@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>All_Users</title>
+  <!-- base:css -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+  <!-- endinject --> 
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="/static/uploads/logo.svg" />
+  <link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+</head>
+  <body>
+		<%- include('./../../temp/admin/header.ejs') %>
+		<%- include('./../../temp/admin/sliderbar.ejs') %>
+<!-- ------------------------------------------------------------------------------------------------------------------ -->   
+	<div class="col-lg-9 grid-margin stretch-card">
+        <div class="table-responsive">
+            <h2 class="card-title">All_Answer</h2>
+			<table class="table table-hover">
+                <thead>
+					<tr>
+						<th style='width:90px;'>編號sid</th>
+					    <th style='width:530px;'>回覆內容</th>
+					    <th>回覆者</th>
+						<th style='width:60px;'>刪除</th>
+						<th style='width:60px;'>編輯</th>
+					</tr>
+				</thead>
+                <tbody>
+				<% for(let i=0;i<answers.length;i++){ %>
+					<tr>
+						<td><%= answers[i].sid %></td>
+						<td><a href='/discuss/answer/<%= answers[i].no_q %>' target="_blank" ><%= answers[i].easy %></a></td>
+						<td><%= answers[i].editor %></td>
+						<td><a href='?act=del&no_a=<%= answers[i].no_a %>&no_q=<%= answers[i].no_q %>' onclick='return confirm("確認刪除嗎 ?")' title='刪除'><i class="mdi mdi-content-cut"></i></a></td>
+						<td><a href='/admin/updanswer/<%= answers[i].no_a %>' title='編輯'><i class="mdi mdi-lead-pencil"></i></a></td>
+					</tr>
+				<%	} %>					
+				</tbody>
+            </table>
+        </div>
+    </div>
+  <!-- container-scroller -->
+  <!-- base:js -->
+  <script src="/static/vendors/js/vendor.bundle.base.js"></script>
+  <!-- endinject -->
+  <!-- inject:js -->
+  <script src="/static/js/off-canvas.js"></script>
+  <script src="/static/js/hoverable-collapse.js"></script>
+  <script src="/static/js/template.js"></script>
+  <script src="/static/js/settings.js"></script>
+  <script src="/static/js/todolist.js"></script>
+  <!-- endinject -->
+</body>
+</html>

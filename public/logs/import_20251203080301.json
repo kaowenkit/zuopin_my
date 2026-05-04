@@ -1,0 +1,63 @@
+{
+  "batchId": "20251203080301",
+  "timestamp": "2025/12/03-08:03:01",
+  "totalProcessed": 13,
+  "successCount": 0,
+  "errorCount": 13,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 555555,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555557,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555558,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555559,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555560,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555561,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555565,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555563,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555564,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555562,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555566,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555567,
+      "error": "性別必須是 \"female\" 或 \"male\" !"
+    },
+    {
+      "sid": 555568,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    }
+  ],
+  "fileName": "batch_20251203080301.xlsx"
+}

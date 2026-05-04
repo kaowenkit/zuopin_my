@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title><%= username %></title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	<style>
+		#sid-tip{display:none;}
+	</style>
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div id="contents">
+		<div class="clearfix">
+			<%- include('../temp/add-slider.ejs') %>
+			<div class="main">
+				<h2>AddMenu</h2><br/>
+				<form action='?' method='post' style='margin-left:20px;width:60%;'>
+					資料學號:<input class='form-control' type='number' name='sid' value='<%= sid %>' readonly="true" />
+					<div class='form-control' id='sid-tip'></div><br/>
+					頁面名稱:<input class='form-control' type='text' name='menuName' /><br/>
+					連結名稱:<input class='form-control' type='text' name='hrefName' /><br/>
+					<input type='submit' value='新增' />
+				</form>
+			</div>
+		</div>
+	<!-- </div> -->
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<script>
+		$("input[name='sid']").keyup(function(){
+			if($("input[name='sid']").val()<=99999||$("input[name='sid']").val()>=1000000){				
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"});
+				$('#sid-tip').html('此數值 , 不合法 !');
+			}else{
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(0,150,0,0.1)"});
+				$('#sid-tip').html('此數值 , 可以使用 !')
+			}
+		})
+	</script>
+	<%- include('../temp/foot.ejs') %>
+</body>
+</html>

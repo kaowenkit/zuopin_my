@@ -1,0 +1,71 @@
+zuopin_my/
+├── 📁 api/                          # 🎯 主入口文件目錄
+│   ├── index.js                     # 🚀 主應用程序入口文件
+│   ├── routes.js                    # 🏠 前台路由入口
+│   └── admin.js                     # ⚙️ 後台路由入口
+├── 📁 config/                       # ⚙️ 配置文件目錄
+│   └── database.js                  # 🗄️ 數據庫配置文件
+├── 📁 db/                           # 🗃️ 數據庫模型文件
+│   ├── index.js                     # 📑 模型索引文件
+│   ├── d_answer.js                  # 💬 回答數據模型
+│   ├── d_question.js                # ❓ 問題數據模型
+│   ├── db.js                        # 🔌 數據庫連接文件
+│   ├── handleDB.js                  # 🛠️ 數據庫處理工具
+│   ├── my_homes.js                  # 🏡 家庭數據模型
+│   ├── my_menu.js                   # 📋 菜單數據模型
+│   ├── my_news.js                   # 📰 新聞數據模型
+│   ├── my_office.js                 # 👨‍💼 辦公室成員數據模型
+│   ├── my_practices.js              # ⚖️ 實務數據模型
+│   └── my_users.js                  # 👥 用戶數據模型
+├── 📁 logs/                         # 📝 日誌文件目錄 (新增)
+├── 📁 middleware/                   # 🔧 中間件目錄
+│   ├── auth.js                      # 🔐 認證中間件
+│   ├── editTime.js                  # ⏰ 時間處理工具
+│   ├── errorHandler.js              # ❗ 錯誤處理中間件
+│   ├── security.js                  # 🛡️ 安全中間件 (XSS防護)
+│   └── uploadHandler.js             # 📤 文件上傳中間件
+├── 📁 node_modules/                 # 📦 Node.js 依賴包目錄 (新增)
+├── 📁 public/                       # 🌐 靜態資源目錄
+│   ├── xlsx/                        # 📊 Excel 文件上傳目錄
+│   ├── uploads/                     # 🖼️ 圖片文件上載目錄
+│   └── connect/                     # 📞 聯繫表單存儲目錄
+├── 📁 routes/                       # 🛣️ 路由文件目錄
+│   ├── 📁 admin/                    # ⚙️ 後台管理路由
+│   │   ├── adminDiscuss.js          # 💬 討論區管理
+│   │   ├── adminNews.js             # 📰 新聞/實務/菜單管理
+│   │   ├── adminOffice.js           # 👨‍💼 辦公室/家庭管理
+│   │   ├── adminUser.js             # 👥 用戶/首頁管理
+│   │   └── adminPages.js            # 🎨 後台頁面組件
+│   ├── 📁 front/                    # 🏠 前台業務路由
+│   │   ├── ceshi.js                 # 🧪 測試路由
+│   │   ├── charts.js                # 📊 圖表路由
+│   │   ├── check.js                 # ✅ 檢查路由
+│   │   ├── discuss.js               # 💬 討論區路由
+│   │   ├── my_admin.js              # ⚙️ 管理後台路由適配器
+│   │   ├── my_homes.js              # 🏠 首頁路由
+│   │   └── my_offices.js            # 👨‍💼 辦公室路由
+│   └── 📁 svg/                      # 🎨 SVG 資源目錄
+├── 📁 scripts/                      # 📜 腳本文件目錄 (新增)
+├── 📁 svg/                          # 🎨 SVG 資源目錄 (根目錄新增)
+├── 📁 temp/                         # 📦 臨時文件目錄
+├── 📁 ub/                           # 💾 備份目錄
+├── 📁 utils/                        # 🛠️ 工具函數目錄
+│   ├── chartHelper.js               # 📈 圖表輔助工具
+│   ├── databaseHelper.js            # 🗄️ 數據庫輔助工具
+│   └── renderHelper.js              # 🎨 頁面渲染輔助工具
+├── 📁 views/                        # 🎨 視圖模板文件
+│   ├── 📁 admin/                    # ⚙️ 後台管理模板
+│   ├── 📁 discuss/                  # 💬 討論區模板
+│   └── *.ejs                        # 🎨 前台頁面模板
+├── 📄 .env                          # 🔧 環境變量文件
+├── 📄 .gitignore                    # 🙈 Git 忽略文件
+├── 📄 API_DOCUMENTATION.md          # 📖 API 文檔
+├── 📄 check-env.js                  # 🔍 環境檢查腳本 (更新為.js)
+├── 📄 config.js                     # ⚙️ 應用配置
+├── 📄 ecosystem.config.js           # 🚀 PM2 配置
+├── 📄 nodemon.json                  # 🔄 開發熱重載配置             
+├── 📄 package.json                  # 📦 項目配置文件
+├── 📄 package-lock.json             # 🔒 NPM 鎖定文件
+├── 📄 README.md                     # 📚 項目說明文檔
+├── 📄 start.bat                     # 🏃 Windows 啟動腳本
+└── 📄 zmy_path.txt                  # 🗺️ 路徑說明文件

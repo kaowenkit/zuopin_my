@@ -1,0 +1,32 @@
+.table{
+	width:750px;
+	height:auto;
+	margin:0px auto;
+}
+thead{
+	height:35px;
+	width:750px;
+}
+.th{
+	height:35px;
+	width:150px;
+	text-align:center;
+	border:1px solid black;
+}
+.td{
+	height:35px;
+	width:150px;
+	text-align:center;
+	border:1px solid black;
+}
+input{
+	border:none;
+}
+.tda{
+	width:75px;
+	border:1px solid black;
+}
+.tha{
+	width:75px;
+	border:1px solid black;
+}

@@ -1,0 +1,64 @@
+{
+  "batchId": "20251109043343",
+  "timestamp": "2025/11/09-04:33:43",
+  "totalProcessed": 13,
+  "successCount": 2,
+  "errorCount": 11,
+  "successUsers": [
+    {
+      "sid": 555567,
+      "name": "Wan-linWan-lin"
+    },
+    {
+      "sid": 555568,
+      "name": "vvvvvv"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 555555,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555557,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555558,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555559,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555560,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555561,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555565,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555563,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555564,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555562,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 555566,
+      "error": "sid 已存在"
+    }
+  ],
+  "fileName": "batch_20251109043343.xlsx"
+}

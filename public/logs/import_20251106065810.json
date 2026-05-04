@@ -1,0 +1,24 @@
+{
+  "batchId": "20251106065810",
+  "timestamp": "2025/11/06-06:58:10",
+  "totalProcessed": 3,
+  "successCount": 1,
+  "errorCount": 2,
+  "successUsers": [
+    {
+      "sid": 445555.5,
+      "name": "hhhhhh"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 222332,
+      "error": "sid 已存在"
+    },
+    {
+      "sid": 443442,
+      "error": "sid 已存在"
+    }
+  ],
+  "fileName": "batch_20251106065810.xlsx"
+}

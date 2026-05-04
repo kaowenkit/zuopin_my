@@ -1,0 +1,192 @@
+/* ===== 全局樣式 ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+/* ===== 導航欄樣式 ===== */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #4e73df !important;
+}
+
+.btn-login {
+    background-color: transparent;
+    border-color: #6c757d;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-login:hover {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-register {
+    background-color: #4e73df;
+    border-color: #4e73df;
+    color: white;
+}
+
+.btn-register:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== 英雄區域樣式 ===== */
+.hero-section {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-top: 56px;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 卡片樣式 ===== */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 1.5rem;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #4e73df;
+    margin-bottom: 1rem;
+}
+
+/* ===== 表單和模態框樣式 ===== */
+.login-modal .modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.login-header {
+    background: linear-gradient(to right, #4e73df, #2e59d9);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.login-form {
+    padding: 2rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 1.2rem;
+    border: 1px solid #ddd;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+    border-color: #4e73df;
+}
+
+.login-btn {
+    background: linear-gradient(to right, #4e73df, #2e59d9);
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+.login-btn:hover {
+    background: linear-gradient(to right, #2e59d9, #4e73df);
+    transform: translateY(-2px);
+}
+
+.login-footer {
+    padding: 1.5rem;
+    text-align: center;
+    background: #f8f9fa;
+    border-top: 1px solid #ddd;
+}
+
+/* ===== 保護內容區域 ===== */
+.protected-content {
+    margin-top: 50px;
+    padding: 30px;
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== 頁腳樣式 ===== */
+footer {
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+    color: white;
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ffc107;
+}
+
+/* ===== 輔助樣式 ===== */
+.require-login {
+    cursor: pointer;
+}
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    display: none;
+}
+
+.loading-spinner {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}

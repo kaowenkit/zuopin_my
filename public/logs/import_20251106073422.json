@@ -1,0 +1,23 @@
+{
+  "batchId": "20251106073422",
+  "timestamp": "2025/11/06-07:34:23",
+  "totalProcessed": 3,
+  "successCount": 0,
+  "errorCount": 3,
+  "successUsers": [],
+  "errorUsers": [
+    {
+      "sid": 445555.5,
+      "error": "Unknown column 'My_user.sid_a' in 'where clause'"
+    },
+    {
+      "sid": 222332,
+      "error": "Unknown column 'My_user.sid_a' in 'where clause'"
+    },
+    {
+      "sid": 443442,
+      "error": "Unknown column 'My_user.sid_a' in 'where clause'"
+    }
+  ],
+  "fileName": "batch_20251106073422.xlsx"
+}

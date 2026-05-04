@@ -1,0 +1,27 @@
+{
+  "batchId": "20251028041544",
+  "timestamp": "2025/10/28-04:15:44",
+  "totalProcessed": 4,
+  "successCount": 4,
+  "errorCount": 0,
+  "successUsers": [
+    {
+      "sid": 333334,
+      "name": "sexsname"
+    },
+    {
+      "sid": 666667,
+      "name": "hhgg"
+    },
+    {
+      "sid": 555555,
+      "name": "kaoxiao"
+    },
+    {
+      "sid": 100004,
+      "name": "kaoWan-lin"
+    }
+  ],
+  "errorUsers": [],
+  "fileName": "batch_20251028041544.xlsx"
+}

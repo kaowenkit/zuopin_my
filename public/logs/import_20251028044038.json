@@ -1,0 +1,28 @@
+{
+  "batchId": "20251028044038",
+  "timestamp": "2025/10/28-04:40:38",
+  "totalProcessed": 4,
+  "successCount": 2,
+  "errorCount": 2,
+  "successUsers": [
+    {
+      "sid": 555555,
+      "name": "kaoxiao"
+    },
+    {
+      "sid": 100004,
+      "name": "kaoWan-lin"
+    }
+  ],
+  "errorUsers": [
+    {
+      "sid": 333334,
+      "error": "上傳數據,年齡必須是合理的數字 !"
+    },
+    {
+      "sid": 666667,
+      "error": "性別必須是 \"female\" 或 \"male\""
+    }
+  ],
+  "fileName": "batch_20251028044038.xlsx"
+}

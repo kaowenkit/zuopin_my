@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- <script src='/static/export/index.js'></script> -->
+	</head>
+	<body>
+		<input class='btn' type='button' value='提交' />
+		<input type='text' class='btna' />
+		<div id='diva'></div>
+		<div id='divb'></div>
+		<script src='/static/axios/axios.js'></script>
+		<script type='module'>
+			let oBtn = document.querySelectorAll('.btn');
+			let oBtna = document.querySelectorAll('.btna');
+			let oDiva = document.getElementById('diva');
+			let oDivb = document.getElementById('divb');
+			oBtn[0].onclick=()=>{
+				axios.get('http://127.0.0.1:3001/law/')
+				.then( res => {
+					console.log(res.data);
+					//for(let i=0;i<=res.data.good.length;i++){
+						oDiva.innerHTML = res.data.usersD[1].username;
+						oDivb.innerHTML = res.data.usersD['0'].username;
+					//}						
+				}).catch(
+					error => {console.log(error);
+				});		
+			};
+		</script>
+	</body>
+</html>
