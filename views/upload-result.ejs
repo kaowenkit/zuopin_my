@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>批量導入結果</title>
+    <link rel="icon" type="image/png" href="/static/uploads/favicon.ico">
+    <link rel="stylesheet" href="/static/style/style.css" type="text/css">
+    <style>
+        #upload_result {
+            max-width: 800px;
+            margin: 10px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+        table{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <%- include('../temp/header.ejs') %>
+    <div id="upload_result">
+        <h1>批量導入結果</h1>
+        <p>批次 ID: <%= logData.batchId %></p>
+        <p>導入時間: <%= logData.timestamp %></p>
+        <p>總處理筆數: <%= logData.totalProcessed %></p>
+        <p>成功筆數: <span><%= logData.successCount %></span></p>
+        <p>失敗筆數: <span ><%= logData.errorCount %></span></p>
+        
+        <% if (logData.successUsers.length> 0) { %>
+            <h2>上傳成功數據紀錄</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>用戶 SID</th>
+                        <th>用戶名稱</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% logData.successUsers.forEach(function(user) { %>
+                        <tr>
+                            <td><%= user.sid %></td>
+                            <td><%= user.name %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+        <% if (logData.errorUsers.length> 0) { %>
+            <h2>上傳失敗數據紀錄</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>用戶 SID</th>
+                        <th>錯誤原因</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <% logData.errorUsers.forEach(function(user) { %>
+                        <tr>
+                            <td><%= user.sid %></td>
+                            <td><%= user.error %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+        <a href="/upload/">返回上傳頁面</a><br />
+    </div>
+    <script src="/static/js/jquery-3.7.1.min.js"></script>
+    <%- include('../temp/foot.ejs') %>
+</body>
+</html>

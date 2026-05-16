@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Update_News</title>
+	<!-- base:css -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+	<!-- endinject --> 
+	<!-- plugin css for this page -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+	<!-- End plugin css for this page -->
+	<!-- inject:css -->
+	<link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+	<!-- endinject -->
+	<link rel="shortcut icon" href="/static/images/logo1.svg" />
+</head>
+<body>
+	<%- include('./../../temp/admin/header.ejs') %>
+	<%- include('./../../temp/admin/sliderbar.ejs') %>
+	<!-- ------------------------------------------------------------------------------------------------------------------ -->
+	<div class="col-md-5 grid-margin stretch-card">
+		<div class="table-responsive">
+			<h2 class="card-title">Update_News</h2>
+			<form style='margin:1% 5% 2% 5%;' action=' ' method='post' enctype="multipart/form-data"><br/>		
+				編號sid : <input class='form-control' type='text' name='sid' value='<%= news.sid %>' readonly="true" /><br/>
+				editor : <input class='form-control' type='text' name='editor' value='<%= news.editor %>' readonly="true"/><br/>
+				更改title : <input class='form-control' type='text' name='title' value='<%= news.title %>'/><br/>
+				更改story : <textarea style='height: 130px;width:100%;margin: 0 0 18px;padding: 0 4px;overflow: auto;resize: none;border:1px solid rgba(0,0,0,0.1);' type='text' name='story'><%= news.story %></textarea><br/><br/>
+				更改圖片 : <input class='form-control' style='border:none;' type='file' accept=".jpg,.jpeg,.png,.gif" onchange="validateFile(this)" name='src' value='<%= news.src %>'/>
+				<div><img style='width:50px;height:50px;' src='/static/uploads/<%= news.src %>'/></div><br/>
+				<input class='btn btn-primary' type='submit' value='修改' />
+			</form>
+		</div>												
+	</div>
+	<!-- container-scroller -->
+	<!-- base:js -->
+	<script src="/static/vendors/js/vendor.bundle.base.js"></script>
+	<!-- endinject -->
+	<!-- inject:js -->
+	<script src="/static/js/off-canvas.js"></script>
+	<script src="/static/js/hoverable-collapse.js"></script>
+	<script src="/static/js/template.js"></script>
+	<script src="/static/js/settings.js"></script>
+	<script src="/static/js/todolist.js"></script>
+	<!-- endinject -->
+	<script>    
+		function validateFile(input) {
+			const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif'];
+			const fileExt = input.value.split('.').pop().toLowerCase();
+			
+			if (!allowedExtensions.includes('.' + fileExt)) {
+				alert('只支持 JPG, JPEG, PNG 和 GIF 格式的圖片！');
+				input.value = '';
+			}
+		}
+    </script>
+</body>
+</html>

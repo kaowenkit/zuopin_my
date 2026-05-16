@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>My_Homes</title>
+  <!-- base:css -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+  <!-- endinject --> 
+  <!-- plugin css for this page -->
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+  <link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="/static/images/logo1.svg" />
+  <link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+  
+  <!-- DataTables CSS -->
+  <link rel="stylesheet" type="text/css" href="/static/style/dataTables.css">
+</head>
+<body>
+  <%- include('./../../temp/admin/header.ejs') %>
+  <%- include('./../../temp/admin/sliderbar.ejs') %>
+<!-- ------------------------------------------------------------------------------------------------------------------ -->
+  <div class="col-lg-9 grid-margin stretch-card">       
+    <div class="table-responsive">
+      <h2 class="card-title">My_Homes</h2>
+      <table id="homesTable" class="table table-hover">
+        <thead>
+          <tr>
+            <th>編號sid</th>
+            <th>姓名</th>
+            <th>性別</th>
+            <th>年齡</th>
+            <th>刪除</th>
+            <th>編輯</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for(let i=0;i<homes.length;i++){ %>
+            <tr>
+              <td><%= homes[i].sid %></td>
+              <td><%= homes[i].name %></td>
+              <td><%= homes[i].sex %></td>
+              <td><%= homes[i].age %></td>
+              <td><a href='?act=del&sid=<%= homes[i].sid %>' onclick='return confirm("確認刪除嗎 ?")' title='刪除'><i class="mdi mdi-content-cut"></i></a></td>
+              <td><a href='/admin/updmyfamily/<%= homes[i].sid %>' title='編輯'><i class="mdi mdi-lead-pencil"></i></a></td>
+            </tr>
+          <% } %>					
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- container-scroller -->
+  <!-- base:js -->
+  <script src="/static/vendors/js/vendor.bundle.base.js"></script>
+  <!-- endinject -->
+  <!-- inject:js -->
+  <script src="/static/js/off-canvas.js"></script>
+  <script src="/static/js/hoverable-collapse.js"></script>
+  <script src="/static/js/template.js"></script>
+  <script src="/static/js/settings.js"></script>
+  <script src="/static/js/todolist.js"></script>
+  <!-- endinject -->
+
+  <!-- DataTables JS -->
+  <script type="text/javascript" charset="utf8" src="/static/js/dataTables.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('#homesTable').DataTable();
+    });
+  </script>
+</body>
+</html>

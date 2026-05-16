@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>問答區</title>
+		<link rel="shortcut icon" href="/static/uploads/logo.svg" />
+		<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	</head>
+	<body>
+		<%- include('../../temp/header.ejs') %>
+		<div id="contents">
+			<div class="clearfix">
+				<h3>主題 : </h3>
+				<table>
+					<thead style='background:rgba(0,0,110,0.2);'>
+						<th class='shun'>順序</th>
+						<th>問題</th>
+						<th class='shun'>帖數</th>
+						<th class='editor'>editor</th>						
+					</thead>
+					<% for(let i=0;i<D_questions.length;i++){ %>
+					<tbody>
+						<td class='shun'><% if(i<9){ %><a>0<%= i+1 %></a><% }else{ %><a><%= i+1 %></a><% } %></td>
+						<td><a href='/discuss/answer/<%= D_questions[i].no_q %>'><%= D_questions[i].easy %></a></td>
+						<td class='shun'><a><%= D_questions[i].huifu %></a></td>
+						<td><%= D_questions[i].editor %></td>						
+					</tbody>
+					<% } %>
+				</table>
+				<h2>我要提問 :</h2>
+				<form action='' method='post' class='messageq'>
+					<textarea name='question' class='messageq' placeholder='請輸入您的提問'></textarea><br/>
+					<input type="submit"  class="subscribe" value='發表' />
+				</form>
+			</div>
+		</div>
+		<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+		<%- include('../../temp/foot.ejs') %>
+	</body>
+</html>

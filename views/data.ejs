@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Data</title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div class="clearfix">
+		<table border=1>
+			<thead>
+				<th></th>
+				<th>使用者</th>
+				<th>性別</th>
+				<th>年紀</th>
+				<th class='editor'>級別</th>
+				<th class='editor'>上傳文件</th>
+				<th class='editor'></th>
+			</thead>
+			<thead>
+				<th width="54"><img src='/static/uploads/<%= result.src %>' height="54" width="54"/></th>
+				<th><a><%= result.usernamel %> <%= result.username %></a></th>	
+				<th><a><%= result.sex %></a></th>
+				<th><a><%= result.age %></a></th>
+				<th><a>"<%= result.jub %>"級會員</a></th>
+				<th><a href="/upload/">上傳文件</a></th>
+				<th><a href="<%= hrefa %>"><%= admin %></a></th>
+			</thead>
+		</table><br/>
+	</div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<%- include('../temp/foot.ejs') %>
+	</body>
+</html>

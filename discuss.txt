@@ -1,0 +1,77 @@
+AI-Discuss-System
+│
+├── 🧱 Backend（Node.js）
+│   │
+│   ├── app.js（主入口）
+│   │
+│   ├── routes/
+│   │   ├── discuss.js          👉 原本討論區
+│   │   └── ai.js               👉 AI API（核心）
+│   │
+│   ├── controllers/
+│   │   ├── discussController.js
+│   │   └── aiController.js     👉 控制AI流程
+│   │
+│   ├── services/
+│   │   ├── aiService.js        👉 Ollama呼叫（核心）
+│   │   ├── searchService.js    👉 MySQL搜尋
+│   │   └── contextBuilder.js   👉 組AI資料（很重要）
+│   │
+│   ├── models/
+│   │   ├── post.js
+│   │   └── comment.js
+│   │
+│   └── db/
+│       └── mysql.js
+│
+├── 🗄 Database（MySQL）
+│   │
+│   ├── posts
+│   │   ├── id
+│   │   ├── title
+│   │   ├── content
+│   │   ├── created_at
+│   │
+│   ├── comments
+│   │   ├── id
+│   │   ├── post_id
+│   │   ├── content
+│   │   ├── created_at
+│
+├── 🤖 AI Layer（重點區）
+│   │
+│   ├── Prompt 設計
+│   │   ├── 限制AI亂講
+│   │   ├── 要求根據資料回答
+│   │
+│   ├── Context 組裝
+│   │   ├── 主題
+│   │   ├── 內容
+│   │   ├── 留言
+│   │
+│   └── Ollama 呼叫
+│       ├── model: qwen2:1.5b
+│       └── chat()
+│
+├── 💻 Frontend
+│   │
+│   ├── discuss.ejs（討論頁）
+│   │
+│   ├── AI 區塊
+│   │   ├── 聊天視窗
+│   │   ├── 輸入框
+│   │   └── 回答顯示
+│   │
+│   └── JS
+│       ├── fetch /api/ai-thread-chat
+│       └── 顯示AI回應
+│
+└── 🔁 Flow（最重要）
+    │
+    ├── 1️⃣ 使用者輸入問題
+    ├── 2️⃣ API 接收
+    ├── 3️⃣ MySQL 搜尋資料
+    ├── 4️⃣ 組 context
+    ├── 5️⃣ prompt 組裝
+    ├── 6️⃣ Ollama 回答
+    └── 7️⃣ 回傳前端顯示

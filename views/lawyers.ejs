@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Lawyers</title>
+	<link rel="icon" type="upload/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div id="contents">
+		<div class="clearfix">
+			<div class="sidebar">
+				<div>
+					<h2>我們成員能給您的服務 :</h2>
+					<p>
+						This website template has been designed by Free Website Templates for you, for free. 
+						You can replace all this text with your own text.
+					</p>
+					<p>
+						You can remove any link to our website from this website template, 
+						you're free to use this website template without linking back to us.
+					</p>
+					<p>
+						If you're having problems editing this website template,
+						 then don't hesitate to ask for help on the Forums.
+					</p>
+				</div>
+				<div>
+					<h2>Client Testimonials</h2>
+					<p>
+						&ldquo;The best family lawyers in the city so far. Me and my ex-wife didn’t have any
+						<br/>problems settling the terms and agreement. Everything went so smoothly.
+						  We’re both very happy.&ldquo; <span>- Jared Greene</span>
+					</p>
+				</div>
+			</div>
+			<div class="main">
+				<h1>介紹我們的成員 :</h1>
+				<div class="section">
+					<h2>特級指導 :</h2>
+					<ul>
+						<% for(let i=0;i<usersA.length;i++){ %>
+							<li>
+								<div class="frame4">
+									<div class="box">
+										<img src="/static/uploads/<%= usersA[i].src %>" alt="Img" height="94" width="90" />
+									</div>
+								</div>
+								<p>
+									<b><%= usersA[i].sid %> : <%= usersA[i].username %>
+										 <%= usersA[i].usernamel %></b>
+									  This website template has been designed by Free Website Templates for you,
+									for free.You can replace all this text with your own text.
+									You can remove any link to our website from this website template.
+								</p>
+							</li>
+						<% } %>
+					</ul>
+				</div>
+				<div class="section">
+					<h2>高級夥伴 :</h2>
+					<ul>
+						<% for(let i=0;i<usersB.length;i++){ %>
+							<li>
+								<div class="frame4">
+									<div class="box">
+										<img src="/static/uploads/<%= usersB[i].src %>" alt="Img" height="94" width="90">
+									</div>
+								</div>
+								<p>
+									<b><%= usersB[i].sid %> : <%= usersB[i].username %>
+										 <%= usersB[i].usernamel %></b>
+									 This website template has been designed by Free Website Templates for you, 
+									 for free.You can replace all this text with your own text.
+									 You can remove any link to our website from this website template.
+								</p>
+							</li>
+						<% } %>
+					</ul>
+				</div>
+				<div class="section">
+					<h2>中級夥伴 :</h2>
+					<ul>
+						<% for(let i=0;i<usersC.length;i++){ %>
+						<li>
+							<div class="frame4">
+								<div class="box">
+									<img src="/static/uploads/<%= usersC[i].src %>" alt="Img" height="94" width="90">
+								</div>
+							</div>
+							<p>
+								<b><%= usersC[i].sid %> : <%= usersC[i].username %> <%= usersC[i].usernamel %></b>
+								 This website template has been designed by Free Website Templates for you, for free. 
+								 You can replace all this text with your own text.You can remove any link to our 
+								 website from this website template.
+								</p>
+						</li>
+						<% } %>
+					</ul>
+				</div>	
+				<div class="section">
+					<h2>基礎夥伴 :</h2>
+					<ul>					
+						<% for(let i=0;i<usersD.length;i++){ %>
+						<li>
+							<div class="frame4">
+								<div class="box">
+									<img src="/static/uploads/<%= usersD[i].src %>" alt="Img" height="94" width="90">
+								</div>
+							</div>
+							<p>
+								<b><%= usersD[i].sid %> : <%= usersD[i].username %> <%= usersD[i].usernamel %></b>
+								 This website template has been designed by Free Website Templates for you,
+								  for free.You can replace all this text with your own text.
+								  You can remove any link to our website from this website template.
+							</p>
+						</li>
+						<% } %>
+					</ul>
+				</div>
+				<div class="section last-child">
+					<h2>助理 :</h2>
+					<ul>					
+						<li>
+							<div class="frame4">
+								<div class="box">
+									<img src="/static/uploads/2.jpg" alt="Img" height="94" width="90">
+								</div>
+							</div>
+							<p>
+								<b>999998 : wen-kit_e Kao</b> This website template has been designed 
+								by Free Website Templates for you, for free. You can replace all this 
+								text with your own text.You can remove any link to our website from 
+								this website template.
+							</p>
+						</li>
+						<li>
+							<div class="frame4">
+								<div class="box">
+									<img src="/static/uploads/2.jpg" alt="Img" height="94" width="90">
+								</div>
+							</div>
+							<p>
+								<b>999999 : wen-kit_f Kao</b> This website template has been designed 
+								by Free Website Templates for you, for free. You can replace all this 
+								text with your own text.You can remove any link to our website from 
+								this website template.
+							</p>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="/static/js/jquery-3.7.1.min.js"></script>
+	<%- include('../temp/foot.ejs') %>
+	</body>
+</html>

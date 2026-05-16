@@ -1,0 +1,23 @@
+body{
+	margin: 0;
+	padding: 0;
+}
+.include{
+	width:100%;
+	height:80%;
+}
+.indexdiva{
+	float:left;
+	width:50%;
+	height:80%;
+	/*background-image: url("../images/mantou.jpg");*/
+}
+.indexdivb{
+	float:right;
+	width:50%;
+	height:80%;
+	/*background-image: url("../images/weiwei.jpg");*/
+}
+#h1i{
+	text-align:center;
+}

@@ -1,0 +1,62 @@
+	<!-- 加载指示器 - 优化后 -->
+	<div class="loading-overlay" id="loadingOverlay">
+		<div class="loading-content">
+			<div class="spinner"></div>
+			<div class="loading-text">正在載入頁面內容...</div>
+		</div>
+	</div>
+	<div id="header">
+		<div class="clearfix">
+			<div class="logo">
+				<a href="/index/"><img src="/static/uploads/logo-Hango.svg" title="LOGO"></a>
+			</div>
+			<ul class="navigation">
+				<li <% if(page=='index'){ %>class='active'<% } %>>
+					<a href="/index/">首頁</a>
+				</li>
+				<li <% if(page=='lawyers'){ %>class='active'<% } %>>
+					<a href="/lawyers/">我們團隊</a>
+				</li>
+				<li <% if(page=='post'){ %>class='active'<% } %>>
+					<a href="/post/">POST</a>
+				</li>
+				<li <% if(page=='practices'){ %>class='active'<% } %>>
+					<a href="/practices/">Practices</a>
+					<div>
+						<p class='kao_head'><a href="/practices/agreement/">婚前磋商</a></p>
+						<p class='kao_head'><a href="/practices/marriage/">結婚契約</a></p>
+						<p class='kao_head'><a href="/practices/divorce/">離婚協議</a></p>
+					</div>
+				</li>
+				<li <% if(page=='news'){ %>class='active'<% } %>>
+					<a href="/news/">新聞</a>
+					<div>
+						<p class='kao_head'><a href="/news/national/">國際新聞</a></p>
+						<p class='kao_head'><a href="/news/china/">大陸地區</a></p>
+						<p class='kao_head'><a href="/news/taiwan/">台灣地區</a></p>
+					</div>
+				</li>
+				<li <% if(page=='about'){ %>class='active'<% } %>>
+					<a href="/about/">關於我們</a>
+					<div>
+						<p class='kao_head'><a href="/about/contact/">聯絡我們</a></p>
+						<p class='kao_head'><a href="/mindiao/">民調(長條圖)</a></p>
+					</div>
+				</li>
+				<li <% if(page=='discuss'){ %>class='active'<% } %>>
+					<a href="/discuss/question/">問答區</a>
+				</li>
+				<li class='active'>
+					<a href="/index/"><img src="/static/uploads/<%= srcHead %>" title="LOGO" class="users-logo"></a>
+				</li>
+				<li <% if((page=='login')||(page=='register')){ %>class='active'<% } %>>
+					<a href="<%= hrefa %>"><%= username %></a>
+					<div>
+						<p class='kao_head'><a href="<%= hrefa %>"><%= usernamea %></a></p>
+						<p class='kao_head'><a href="<%= hrefb %>"><%= usernameb %></a></p>
+						<% if(username==='wen-kit'){ %> <p class='kao_head'><a href="http://127.0.0.1:8082/" target="_blank">PHPmyadmin</a></p> <% } %>
+					</div>
+				</li>
+			</ul>			
+		</div>
+	</div><br/>

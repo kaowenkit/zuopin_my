@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title><%= username %></title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	<style>
+		#sid-tip{display:none;}
+	</style>
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div id="contents">
+		<div class="clearfix">
+			<%- include('../temp/add-slider.ejs') %>
+			<div class="main">
+				<h2>AddNews</h2><br/>
+				<form action='?' method='post' style='margin-left:20px;width:60%;'>
+					學號:<input class='form-control' type='number' name='sid' value='<%= sid %>' readonly="true" /><br/>
+					姓名:<input class='form-control' type='text' name='editor'  value='<%= editor %>' readonly="true" /><br/>
+					標題:<input class='form-control' type='text' name='title' /><br/>
+					內容:<textarea class='form-control' type='text' name='story' /></textarea><br/><br/>
+					<label>區域:</label>
+						<select name="area">
+						  <option value="national">國際新聞</option>
+						  <option value="china">大陸新聞</option>
+						  <option value="taiwan">台灣新聞</option>
+						</select><br/><br/>
+					<input type='submit' value='新增'/>
+				</form>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<script>
+		$("input[name='sid']").keyup(function(){
+			if($("input[name='sid']").val()<=99999||$("input[name='sid']").val()>=1000000){				
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"});
+				$('#sid-tip').html('此數值 , 不合法 !');
+			}else{
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(0,150,0,0.1)"});
+				$('#sid-tip').html('此數值 , 可以使用 !')
+			}
+		})
+	</script>
+	<%- include('../temp/foot.ejs') %>
+</body>
+</html>

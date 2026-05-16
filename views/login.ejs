@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>登入頁面</title>
+    <link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+    <link rel="stylesheet" href="/static/style/style.css" type="text/css">
+</head>
+<body>
+    <%- include('../temp/header.ejs') %>
+    <div style="margin: 0 40% 50px 40%;">
+        <h1>我要登入</h1>
+        <form id="loginForm">
+            <!-- 編號輸入 -->
+            <p>
+                <h2>編號 :</h2>
+                <input type="number" name="sid" class="form-control" placeholder="請輸入編號" required autocomplete="username">
+            </p>
+
+            <!-- 帳號輸入 -->
+            <p>
+                <h2>帳號 :</h2>
+                <input type="text" name="username" class="form-control" placeholder="請輸入帳號" required autocomplete="username">
+            </p>
+
+            <!-- 密碼輸入 -->
+            <p class="col-md-12">
+                <h2>密碼 :</h2>
+                <input type="password" name="password" class="form-control" placeholder="請輸入密碼" required autocomplete="current-password">
+            </p>
+
+            <!-- 提交按鈕 -->
+            <input type="submit" class="subscribe" value="提交登入">
+        </form><br>
+
+        <!-- 註冊提示 -->
+        <div class="col-sm-12 col-xs-12 text-center">
+            <span class="text-muted">還沒有帳號 ?</span>
+            <a href="/register/" class="f-w-600 p-l-5">現在就註冊 !</a>
+        </div>
+    </div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單的默認提交行為
+
+            const formData = new FormData(this);
+
+            fetch('/login/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('恭喜,您已登入成功！');window.location.href = '/data/'; // 登入成功，重定向到數據頁面
+                } else {
+                    alert(data.message); // 顯示錯誤訊息
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('發生錯誤，請稍後再試');
+            });
+        });
+    </script>
+    <%- include('../temp/foot.ejs') %>
+</body>
+</html>

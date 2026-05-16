@@ -1,0 +1,196 @@
+<!-- views/admin_chart.ejs -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圖表統計 - 管理後台</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .chart-controls button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .chart-controls button:hover {
+            background: #45a049;
+        }
+
+        .chart-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .chart-item {
+            flex: 1;
+            min-width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('partials/admin_header') %>
+
+        <div class="container">
+            <h1>數據圖表統計</h1>
+
+            <div class="chart-controls">
+                <button onclick="loadCharts()">重新載入圖表</button>
+                <button onclick="toggleCharts()">切換圖表類型</button>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-item">
+                    <div class="chart-container">
+                        <h3>月度數據趨勢</h3>
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="chart-container">
+                        <h3>年度數據分布</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>月度數據柱狀圖</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+
+        <script>
+            let currentChartType = 'line';
+            let charts = {};
+
+            // 載入所有圖表
+            async function loadCharts() {
+                await loadLineChart();
+                await loadPieChart();
+                await loadBarChart();
+            }
+
+            // 載入折線圖
+            async function loadLineChart() {
+                const response = await fetch('/api/charts/monthly-data');
+                const data = await response.json();
+
+                const ctx = document.getElementById('lineChart').getContext('2d');
+
+                if (charts.lineChart) {
+                    charts.lineChart.destroy();
+                }
+
+                charts.lineChart = new Chart(ctx, {
+                    type: 'line',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: '月度數據趨勢圖'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 載入餅圖
+            async function loadPieChart() {
+                const response = await fetch('/api/charts/pie-data');
+                const data = await response.json();
+
+                const ctx = document.getElementById('pieChart').getContext('2d');
+
+                if (charts.pieChart) {
+                    charts.pieChart.destroy();
+                }
+
+                charts.pieChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 載入柱狀圖
+            async function loadBarChart() {
+                const response = await fetch('/api/charts/monthly-data');
+                const data = await response.json();
+
+                const ctx = document.getElementById('barChart').getContext('2d');
+
+                if (charts.barChart) {
+                    charts.barChart.destroy();
+                }
+
+                charts.barChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 切換圖表類型
+            function toggleCharts() {
+                currentChartType = currentChartType === 'line' ? 'bar' : 'line';
+                loadCharts();
+            }
+
+            // 頁面載入時初始化圖表
+            document.addEventListener('DOMContentLoaded', function () {
+                loadCharts();
+            });
+        </script>
+
+        <%- include('partials/admin_footer') %>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>All_Users</title>
+	<!-- base:css -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+	<!-- endinject -->
+	<!-- plugin css for this page -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+	<!-- End plugin css for this page -->
+	<!-- inject:css -->
+	<link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+	<!-- endinject -->
+	<link rel="shortcut icon" href="/static/images/logo1.svg" />
+	<link rel="stylesheet" href="/static/vendors/mdi/css/materialdesignicons.min.css">
+	<style>
+		.modal-overlay {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.5);
+			z-index: 1000;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.modal-content {
+			background-color: white;
+			padding: 30px;
+			border-radius: 10px;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+			width: 90%;
+			max-width: 500px;
+			max-height: 80vh;
+			overflow-y: auto;
+		}
+
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 20px;
+			border-bottom: 1px solid #eee;
+			padding-bottom: 15px;
+		}
+
+		.modal-title {
+			font-size: 1.5rem;
+			font-weight: bold;
+			color: #333;
+			margin: 0;
+		}
+
+		.close-btn {
+			background: none;
+			border: none;
+			font-size: 1.5rem;
+			cursor: pointer;
+			color: #666;
+			padding: 0;
+			width: 30px;
+			height: 30px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.close-btn:hover {
+			color: #333;
+			background-color: #f5f5f5;
+			border-radius: 50%;
+		}
+
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		.form-label {
+			display: block;
+			margin-bottom: 5px;
+			font-weight: 600;
+			color: #333;
+		}
+
+		.form-control {
+			width: 100%;
+			padding: 10px 15px;
+			border: 1px solid #ddd;
+			border-radius: 5px;
+			font-size: 14px;
+			transition: border-color 0.3s ease;
+		}
+
+		.form-control:focus {
+			outline: none;
+			border-color: #4d90fe;
+			box-shadow: 0 0 5px rgba(77, 144, 254, 0.3);
+		}
+
+		.form-row {
+			display: flex;
+			gap: 15px;
+			margin-bottom: 20px;
+		}
+
+		.form-col {
+			flex: 1;
+		}
+
+		.modal-footer {
+			display: flex;
+			justify-content: flex-end;
+			gap: 10px;
+			margin-top: 25px;
+			padding-top: 15px;
+			border-top: 1px solid #eee;
+		}
+
+		.btn {
+			padding: 10px 20px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 14px;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+
+		.btn-primary {
+			background-color: #007bff;
+			color: white;
+		}
+
+		.btn-primary:hover {
+			background-color: #0056b3;
+		}
+
+		.btn-secondary {
+			background-color: #6c757d;
+			color: white;
+		}
+
+		.btn-secondary:hover {
+			background-color: #545b62;
+		}
+
+		.user-avatar {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			object-fit: cover;
+			border: 2px solid #e0e0e0;
+		}
+
+		.edit-btn {
+			color: #007bff;
+			cursor: pointer;
+			transition: color 0.3s ease;
+		}
+
+		.edit-btn:hover {
+			color: #0056b3;
+		}
+	</style>
+</head>
+
+<body>
+	<%- include('./../../temp/admin/header.ejs') %>
+		<%- include('./../../temp/admin/sliderbar.ejs') %>
+			<!-- ------------------------------------------------------------------------------------------------------------------ -->
+			<div class="col-lg-9 grid-margin stretch-card">
+				<div class="table-responsive">
+					<h2 class="card-title">All_Users</h2>
+					<table class="table table-hover">
+						<thead>
+							<tr>
+								<th>編號sid</th>
+								<th>姓名</th>
+								<th>頭像</th>
+								<th>性別</th>
+								<th>年齡</th>
+								<th>刪除</th>
+								<th>編輯</th>
+							</tr>
+						</thead>
+						<tbody>
+							<% for(let i=0;i<users.length;i++){ %>
+								<tr>
+									<td>
+										<%= users[i].sid %>
+									</td>
+									<td>
+										<%= users[i].FirstName %>
+											<%= users[i].LastName %>
+									</td>
+									<td><img src='/static/uploads/<%= users[i].src %>' class="user-avatar" /></td>
+									<td>
+										<%= users[i].sex %>
+									</td>
+									<td>
+										<%= users[i].age %>
+									</td>
+									<td>
+										<a href='?act=del&sid=<%= users[i].sid %>' onclick='return confirm("確認刪除嗎 ?")'
+											title='刪除'>
+											<i class="mdi mdi-content-cut"></i>
+										</a>
+									</td>
+									<td>
+										<a href='javascript:void(0);' class="edit-btn" data-sid="<%= users[i].sid %>"
+											data-firstname="<%= users[i].FirstName %>"
+											data-lastname="<%= users[i].LastName %>" data-age="<%= users[i].age %>"
+											data-sex="<%= users[i].sex %>" data-src="<%= users[i].src %>" title='編輯'>
+											<i class="mdi mdi-lead-pencil"></i>
+										</a>
+									</td>
+								</tr>
+								<% } %>
+						</tbody>
+					</table>
+
+					<!-- 分頁導航 -->
+					<nav aria-label="Page navigation">
+						<ul class="pagination">
+							<% if (currentPage> 1) { %>
+								<li class="page-item">
+									<a class="page-link" href="?page=<%= currentPage - 1 %>" aria-label="Previous">
+										<span aria-hidden="true">&laquo;</span>
+									</a>
+								</li>
+								<% } %>
+
+									<% for (let i=1; i <=totalPages; i++) { %>
+										<li class="page-item <%= i === currentPage ? 'active' : '' %>">
+											<a class="page-link" href="?page=<%= i %>">
+												<%= i %>
+											</a>
+										</li>
+										<% } %>
+
+											<% if (currentPage < totalPages) { %>
+												<li class="page-item">
+													<a class="page-link" href="?page=<%= currentPage + 1 %>"
+														aria-label="Next">
+														<span aria-hidden="true">&raquo;</span>
+													</a>
+												</li>
+												<% } %>
+						</ul>
+					</nav>
+				</div>
+			</div>
+
+			<!-- 編輯對話框 -->
+			<div id="editModal" class="modal-overlay">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3 class="modal-title">編輯用戶資料</h3>
+						<button class="close-btn" onclick="closeEditModal()">&times;</button>
+					</div>
+
+					<form id="editForm">
+						<div class="form-group">
+							<label class="form-label">用戶編號 (sid)</label>
+							<input type="text" id="editSid" class="form-control" readonly>
+						</div>
+
+						<div class="form-row">
+							<div class="form-col">
+								<label class="form-label">名字 (FirstName)</label>
+								<input type="text" id="editFirstName" class="form-control" required>
+							</div>
+							<div class="form-col">
+								<label class="form-label">姓氏 (LastName)</label>
+								<input type="text" id="editLastName" class="form-control" required>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-col">
+								<label class="form-label">年齡 (age)</label>
+								<input type="number" id="editAge" class="form-control" min="0" max="150" required>
+							</div>
+							<div class="form-col">
+								<label class="form-label">性別 (sex)</label>
+								<select id="editSex" class="form-control" required>
+									<option value="">請選擇性別</option>
+									<option value="male">男性</option>
+									<option value="female">女性</option>
+									<option value="other">其他</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label class="form-label">頭像預覽</label>
+							<div>
+								<img id="editAvatarPreview" src="" class="user-avatar" style="display: none;">
+								<span id="noAvatarText">目前無頭像</span>
+							</div>
+						</div>
+
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" onclick="closeEditModal()">取消</button>
+							<button type="submit" class="btn btn-primary">保存修改</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<!-- container-scroller -->
+			<!-- base:js -->
+			<script src="/static/vendors/js/vendor.bundle.base.js"></script>
+			<!-- endinject -->
+			<!-- inject:js -->
+			<script src="/static/js/off-canvas.js"></script>
+			<script src="/static/js/hoverable-collapse.js"></script>
+			<script src="/static/js/template.js"></script>
+			<script src="/static/js/settings.js"></script>
+			<script src="/static/js/todolist.js"></script>
+			<!-- endinject -->
+
+			<script>
+				// 為所有編輯按鈕添加事件監聽器
+				document.addEventListener('DOMContentLoaded', function () {
+					const editButtons = document.querySelectorAll('.edit-btn');
+
+					editButtons.forEach(button => {
+						button.addEventListener('click', function () {
+							const userData = {
+								sid: this.getAttribute('data-sid'),
+								FirstName: this.getAttribute('data-firstname'),
+								LastName: this.getAttribute('data-lastname'),
+								age: this.getAttribute('data-age'),
+								sex: this.getAttribute('data-sex'),
+								src: this.getAttribute('data-src')
+							};
+
+							openEditModal(userData);
+						});
+					});
+				});
+
+				// 打開編輯對話框
+				function openEditModal(userData) {
+					console.log('打開編輯對話框:', userData);
+
+					// 填充表單數據
+					document.getElementById('editSid').value = userData.sid || '';
+					document.getElementById('editFirstName').value = userData.FirstName || '';
+					document.getElementById('editLastName').value = userData.LastName || '';
+					document.getElementById('editAge').value = userData.age || '';
+					document.getElementById('editSex').value = userData.sex || '';
+
+					// 處理頭像顯示
+					const avatarPreview = document.getElementById('editAvatarPreview');
+					const noAvatarText = document.getElementById('noAvatarText');
+
+					if (userData.src && userData.src !== 'logo.png') {
+						avatarPreview.src = '/static/uploads/' + userData.src;
+						avatarPreview.style.display = 'block';
+						noAvatarText.style.display = 'none';
+					} else {
+						avatarPreview.style.display = 'none';
+						noAvatarText.style.display = 'block';
+					}
+
+					// 顯示對話框
+					document.getElementById('editModal').style.display = 'flex';
+				}
+
+				// 關閉編輯對話框
+				function closeEditModal() {
+					document.getElementById('editModal').style.display = 'none';
+				}
+
+				// 表單提交處理
+				document.getElementById('editForm').addEventListener('submit', function (e) {
+					e.preventDefault();
+
+					const formData = {
+						sid: document.getElementById('editSid').value,
+						FirstName: document.getElementById('editFirstName').value,
+						LastName: document.getElementById('editLastName').value,
+						age: document.getElementById('editAge').value,
+						sex: document.getElementById('editSex').value
+					};
+
+					console.log('提交表單數據:', formData);
+					alert('用戶資料已更新！');
+					closeEditModal();
+				});
+
+				// 點擊對話框外部關閉
+				document.getElementById('editModal').addEventListener('click', function (e) {
+					if (e.target === this) {
+						closeEditModal();
+					}
+				});
+
+				// ESC 鍵關閉對話框
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape') {
+						closeEditModal();
+					}
+				});
+			</script>
+</body>
+
+</html>

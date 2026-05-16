@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX登錄處理示例</title>
+    <link href="/static/style/bootstrap v5.0.0.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/fontawesome-free-7.0.0-web/css/all.min.css">
+    <link rel="stylesheet" href="/static/style/qie_spec_4.css">
+</head>
+
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-rocket me-2"></i>AJAX登錄示例
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i>關於我们</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link require-login" href="#" data-action="view-services"><i
+                                class="fas fa-concierge-bell me-1"></i>服務項目</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link require-login" href="#" data-action="view-portfolio"><i
+                                class="fas fa-briefcase me-1"></i>作品集</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-phone me-1"></i>聯繫我們</a>
+                    </li>
+                </ul>
+
+                <!-- 用户登錄狀態區域 -->
+                <div class="d-flex align-items-center">
+                    <!-- 未登錄狀態 - 登錄和註冊按鈕 -->
+                    <div id="guest-user">
+                        <button class="btn btn-sm btn-outline-light me-2 login-trigger" data-bs-toggle="modal"
+                            data-bs-target="#loginModal">
+                            <i class="fas fa-sign-in-alt me-1"></i>登錄
+                        </button>
+                        <button class="btn btn-sm btn-primary register-trigger" data-bs-toggle="modal"
+                            data-bs-target="#registerModal">
+                            <i class="fas fa-user-plus me-1"></i>註冊
+                        </button>
+                    </div>
+
+                    <!-- 已登錄狀態 - 用戶頭像和下拉菜單 -->
+                    <div id="logged-user" class="dropdown" style="display: none;">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                            id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="/static/uploads/891.jpg" alt="用户頭像" class="user-avatar me-2">
+                            <span class="d-none d-md-inline" id="username-display">用户</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>個人資料</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>設置</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn"><i
+                                        class="fas fa-sign-out-alt me-2"></i>退出</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 通知消息 -->
+    <div class="alert alert-success notification" role="alert" id="notification">
+        <i class="fas fa-check-circle me-2"></i>
+        <span id="notification-text">操作成功！</span>
+    </div>
+
+    <!-- 登錄模態框 -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="loginModalLabel"><i class="fas fa-sign-in-alt me-2"></i>用戶登錄</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">歡迎回來，請登錄您的賬戶</p>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">電子郵箱</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">密碼</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="請輸入密碼" required>
+                            <div class="form-text text-end">
+                                <a href="#" class="text-decoration-none">忘記密碼?</a>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">記住我</label>
+                        </div>
+                        <div class="loading-spinner text-center" id="login-spinner" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">登錄中...</span>
+                            </div>
+                            <p class="mt-2">登錄中，請稍候...</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" id="login-btn">
+                            <i class="fas fa-sign-in-alt me-2"></i>登錄
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="mb-0">還沒有賬戶? <a href="#" class="text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#registerModal" data-bs-dismiss="modal">立即註冊</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 註冊模態框 -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background: linear-gradient(to right, #2e59d9, #4e73df);">
+                    <h5 class="modal-title" id="registerModalLabel"><i class="fas fa-user-plus me-2"></i>用戶註冊</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-4">創建新賬戶，享受我們的服務</p>
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerName" class="form-label">姓名</label>
+                            <input type="text" class="form-control" id="registerName" placeholder="請輸入姓名" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">電子郵箱</label>
+                            <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">密碼</label>
+                            <input type="password" class="form-control" id="registerPassword" placeholder="請輸入密碼"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">確認密碼</label>
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="請再次輸入密碼"
+                                required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">我同意 <a href="#"
+                                    class="text-decoration-none">服務條款</a> 和 <a href="#"
+                                    class="text-decoration-none">隱私政策</a></label>
+                        </div>
+                        <div class="loading-spinner text-center" id="register-spinner" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">註冊中...</span>
+                            </div>
+                            <p class="mt-2">註冊中，請稍候...</p>
+                        </div>
+                        <button type="submit" class="btn w-100 text-white" id="register-btn"
+                            style="background: linear-gradient(to right, #2e59d9, #4e73df);">
+                            <i class="fas fa-user-plus me-2"></i>註冊
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <p class="mb-0">已經有賬戶? <a href="#" class="text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#loginModal" data-bs-dismiss="modal">立即登錄</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 英雄區域 -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">AJAX登錄狀態處理示例</h1>
+            <p class="lead">使用AJAX技術處理登錄狀態，避免頁面跳轉，提供流暢用戶體驗</p>
+            <button class="btn btn-light btn-lg mt-3 require-login" data-action="learn-more"><i
+                    class="fas fa-info-circle me-2"></i>了解更多</button>
+        </div>
+    </section>
+
+    <!-- 主要內容區域 -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2>我們的服務</h2>
+                <p class="text-muted">探索我們提供的各種專業服務</p>
+            </div>
+        </div>
+
+        <!-- 卡片網格 -->
+        <div class="row g-4">
+            <!-- 卡片 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/uploads/qie_a.avif" class="card-img-top" alt="服務1"
+                        style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title"><i class="fas fa-laptop-code feature-icon"></i><br>網頁設計</h5>
+                        <p class="card-text">專業的響應式網頁設計，讓您的網站在任何設備上都能完美呈現。</p>
+                        <button class="btn btn-outline-primary require-login" data-action="view-service"
+                            data-service="web-design">了解更多</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/uploads/qie_b.avif" class="card-img-top" alt="服務2"
+                        style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title"><i class="fas fa-chart-line feature-icon"></i><br>數字營銷</h5>
+                        <p class="card-text">全面的數字營銷策略，幫助您的業務在網絡世界中脫穎而出。</p>
+                        <button class="btn btn-outline-primary require-login" data-action="view-service"
+                            data-service="digital-marketing">了解更多</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/static/uploads/qie_c.avif" class="card-img-top" alt="服務3"
+                        style="height: 200px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title"><i class="fas fa-mobile-alt feature-icon"></i><br>應用程序開發</h5>
+                        <p class="card-text">開發功能強大且用戶友好的移動和桌面應用程序。</p>
+                        <button class="btn btn-outline-primary require-login" data-action="view-service"
+                            data-service="app-development">了解更多</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 需要登錄才能查看的內容 -->
+        <div class="protected-content" id="protectedContent" style="display: none;">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h3><i class="fas fa-lock-open me-2"></i>會員專屬內容</h3>
+                    <p class="lead">感謝您登錄賬戶，這是專屬於會員的獨家內容。</p>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-download fa-3x text-primary mb-3"></i>
+                                    <h5>獨家資源下載</h5>
+                                    <p>專為會員提供的獨家資源與工具</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                                    <h5>會員社群</h5>
+                                    <p>與其他會員交流與分享經驗</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-percent fa-3x text-primary mb-3"></i>
+                                    <h5>專屬優惠</h5>
+                                    <p>享受會員專屬的折扣與優惠方案</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>關於我們</h5>
+                    <p>我們是一家專業的數字解決方案提供商，致力於幫助企業實現數字化轉型。</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>聯絡資訊</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>地址：台北市信義區松智路1號</p>
+                    <p><i class="fas fa-phone me-2"></i>電話：02-1234-5678</p>
+                    <p><i class="fas fa-envelope me-2"></i>郵箱：info@example.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>關注我們</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2025 公司名稱. 保留所有權利。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 修正JavaScript載入順序 -->
+    <script src="/static/js/jquery-3.7.1.min.js"></script>
+    <script src="/static/js/popper.min.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>        
+
+    <script>
+        // 用户登錄狀態管理
+        $(document).ready(function () {
+            console.log('文檔加載完成，初始化登錄系统...');
+
+            // 獲取DOM元素
+            const guestUser = $('#guest-user');
+            const loggedUser = $('#logged-user');
+            const loginForm = $('#loginForm');
+            const registerForm = $('#registerForm');
+            const logoutBtn = $('#logout-btn');
+            const protectedContent = $('#protectedContent');
+            const requireLoginLinks = $('.require-login');
+            const notification = $('#notification');
+            const notificationText = $('#notification-text');
+            const loginSpinner = $('#login-spinner');
+            const registerSpinner = $('#register-spinner');
+            const loginBtn = $('#login-btn');
+            const registerBtn = $('#register-btn');
+
+            // 存儲待執行的操作
+            let pendingAction = null;
+
+            // 檢查sessionStorage中的登錄狀態
+            function checkLoginStatus() {
+                const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+                const username = sessionStorage.getItem('username') || '用户';
+
+                console.log('檢查登錄狀態:', isLoggedIn, '用户名:', username);
+
+                if (isLoggedIn) {
+                    guestUser.hide();
+                    loggedUser.show();
+                    protectedContent.show();
+                    $('#username-display').text(username);
+                } else {
+                    guestUser.show();
+                    loggedUser.hide();
+                    protectedContent.hide();
+                }
+
+                return isLoggedIn;
+            }
+
+            // 顯示通知
+            function showNotification(message, type = 'success') {
+                console.log('顯示通知:', message, type);
+
+                notification.removeClass('alert-success alert-danger');
+                if (type === 'success') {
+                    notification.addClass('alert-success');
+                    notification.find('i').removeClass('fa-exclamation-circle').addClass('fa-check-circle');
+                } else {
+                    notification.addClass('alert-danger');
+                    notification.find('i').removeClass('fa-check-circle').addClass('fa-exclamation-circle');
+                }
+
+                notificationText.text(message);
+                notification.fadeIn();
+
+                setTimeout(() => {
+                    notification.fadeOut();
+                }, 3000);
+            }
+
+            // 模擬AJAX請求
+            function simulateAjaxRequest(action, data) {
+                console.log('模擬AJAX請求:', action, data);
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        // 模擬成功響應
+                        if (Math.random() > 0.1) { // 90%成功率
+                            resolve({
+                                success: true,
+                                message: '操作成功',
+                                data: data
+                            });
+                        } else {
+                            reject({
+                                success: false,
+                                message: '服務器錯誤，請稍後重試'
+                            });
+                        }
+                    }, 1500);
+                });
+            }
+
+            // 執行需要登錄的操作
+            function executeAction(action, data) {
+                console.log('執行操作:', action, data);
+                switch (action) {
+                    case 'learn-more':
+                        showNotification('您現在可以瀏覽更多內容了！');
+                        break;
+                    case 'view-service':
+                        showNotification(`正在加載「${data.service}」服務詳情...`);
+                        break;
+                    case 'view-services':
+                        showNotification('正在加載服務項目...');
+                        break;
+                    case 'view-portfolio':
+                        showNotification('正在加載作品集...');
+                        break;
+                    default:
+                        showNotification('操作執行成功！');
+                }
+            }
+
+            // 登錄處理
+            loginForm.on('submit', function (e) {
+                e.preventDefault();
+                console.log('登錄表單提交');
+
+                const email = $('#loginEmail').val();
+                const password = $('#loginPassword').val();
+                const rememberMe = $('#rememberMe').is(':checked');
+
+                // 顯示加載中，隱藏登錄按鈕
+                loginSpinner.show();
+                loginBtn.hide();
+
+                // 模擬AJAX登錄請求
+                simulateAjaxRequest('login', { email, password, rememberMe })
+                    .then(response => {
+                        if (response.success) {
+                            // 保存登錄狀態到sessionStorage
+                            sessionStorage.setItem('isLoggedIn', 'true');
+                            sessionStorage.setItem('username', email.split('@')[0]);
+
+                            // 更新UI
+                            checkLoginStatus();
+
+                            // 關閉模態框
+                            $('#loginModal').modal('hide');
+
+                            // 顯示成功消息
+                            showNotification('登錄成功！歡迎回來！');
+
+                            // 執行待處理的操作（如果有）
+                            if (pendingAction) {
+                                executeAction(pendingAction.action, pendingAction.data);
+                                pendingAction = null;
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        showNotification(error.message || '登錄失敗，請檢查您的憑據', 'error');
+                    })
+                    .finally(() => {
+                        // 隱藏加載中，顯示登錄按鈕
+                        loginSpinner.hide();
+                        loginBtn.show();
+                    });
+            });
+
+            // 註冊處理
+            registerForm.on('submit', function (e) {
+                e.preventDefault();
+                console.log('註冊表單提交');
+
+                const name = $('#registerName').val();
+                const email = $('#registerEmail').val();
+                const password = $('#registerPassword').val();
+                const confirmPassword = $('#confirmPassword').val();
+
+                if (password !== confirmPassword) {
+                    showNotification('密碼確認不一致，請重新輸入', 'error');
+                    return;
+                }
+
+                // 顯示加載中，隱藏註冊按鈕
+                registerSpinner.show();
+                registerBtn.hide();
+
+                // 模擬AJAX註冊請求
+                simulateAjaxRequest('register', { name, email, password })
+                    .then(response => {
+                        if (response.success) {
+                            // 保存登錄狀態到sessionStorage
+                            sessionStorage.setItem('isLoggedIn', 'true');
+                            sessionStorage.setItem('username', name);
+
+                            // 更新UI
+                            checkLoginStatus();
+
+                            // 關閉模態框
+                            $('#registerModal').modal('hide');
+
+                            // 顯示成功消息
+                            showNotification('註冊成功！歡迎加入我們！');
+                        }
+                    })
+                    .catch(error => {
+                        showNotification(error.message || '註冊失敗，請稍後重試', 'error');
+                    })
+                    .finally(() => {
+                        // 隱藏加載中，顯示註冊按鈕
+                        registerSpinner.hide();
+                        registerBtn.show();
+                    });
+            });
+
+            // 退出處理
+            logoutBtn.on('click', function (e) {
+                e.preventDefault();
+                console.log('退出登錄');
+
+                // 模擬AJAX退出請求
+                simulateAjaxRequest('logout')
+                    .then(response => {
+                        if (response.success) {
+                            // 清除登錄狀態
+                            sessionStorage.removeItem('isLoggedIn');
+                            sessionStorage.removeItem('username');
+
+                            // 更新UI
+                            checkLoginStatus();
+
+                            // 顯示成功消息
+                            showNotification('您已成功退出！');
+                        }
+                    })
+                    .catch(error => {
+                        showNotification(error.message || '退出失敗，請稍後重試', 'error');
+                    });
+            });
+
+            // 需要登錄的操作處理
+            requireLoginLinks.on('click', function (e) {
+                e.preventDefault();
+                console.log('需要登錄的操作被點擊');
+
+                const isLoggedIn = checkLoginStatus();
+                const action = $(this).data('action');
+                const service = $(this).data('service');
+
+                if (isLoggedIn) {
+                    // 用户已登錄，直接執行操作
+                    executeAction(action, { service });
+                } else {
+                    // 用户未登錄，保存操作並顯示登錄模態框
+                    pendingAction = {
+                        action: action,
+                        data: { service: service }
+                    };
+
+                    console.log('顯示登錄模態框');
+                    $('#loginModal').modal('show');
+                }
+            });
+
+            // 測試模態框按鈕
+            $('.login-trigger').on('click', function () {
+                console.log('登錄按鈕被點擊');
+                $('#loginModal').modal('show');
+            });
+
+            $('.register-trigger').on('click', function () {
+                console.log('註冊按鈕被點擊');
+                $('#registerModal').modal('show');
+            });
+
+            // 初始化檢查登錄狀態
+            checkLoginStatus();
+
+            // 模態框隱藏時重置表單
+            $('.modal').on('hidden.bs.modal', function () {
+                $(this).find('form').trigger('reset');
+            });
+
+            console.log('登錄系统初始化完成');
+        });
+    </script>
+</body>
+
+</html>

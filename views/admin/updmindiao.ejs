@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Update_User</title>
+	<!-- base:css -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+	<!-- endinject --> 
+	<!-- plugin css for this page -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+	<!-- End plugin css for this page -->
+	<!-- inject:css -->
+	<link type="text/css" href="/static/css/vertical-layout-light/style.css" rel="stylesheet" />
+	<!-- endinject -->
+	<link rel="shortcut icon" href="/static/images/logo1.svg" type="image/x-icon" />
+	<style>
+		/*.table th {
+			font-weight: 600;
+			background-color: #f8f9fa;
+		}*/
+	</style>
+</head>
+<body>
+	<%- include('./../../temp/admin/header.ejs') %>
+	<%- include('./../../temp/admin/sliderbar.ejs') %>
+
+	<div class="col-md-11">
+		<div class="card">
+			<div class="card-body">
+				<div class="d-flex justify-content-between align-items-center mb-3">
+					<h4 class="card-title mb-0">
+						<i class="mdi mdi-pencil-box-outline mr-2"></i>編輯月度數據
+					</h4>
+				</div>
+	
+				<div class="row">
+					<!-- 表單區域 -->
+					<div class="col-md-6">
+						<div class="card">
+							<div class="card-header bg-primary text-white">
+								<h5 class="card-title mb-0">
+									<i class="mdi mdi-chart-bar mr-2"></i>
+									編輯數據表單
+								</h5>
+							</div>
+							<div class="card-body">
+								<form action=" " method="post">
+									<!-- 圖表名稱 -->
+									<div class="form-group row">
+										<label class="col-sm-3 col-form-label">圖表名稱</label>
+										<div class="col-sm-9">
+											<input type="text" class="form-control" name="chart_name"
+												value="<%= mindiao.chart_name %>" required>
+										</div>
+									</div>
+	
+									<!-- 月度數據輸入 -->
+									<div class="row">
+										<div class="col-md-3 mb-3">
+											<label class="form-label">1月 (Jan)</label>
+											<input type="number" class="form-control" name="jan_value"
+												value="<%= mindiao.jan_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">2月 (Feb)</label>
+											<input type="number" class="form-control" name="feb_value"
+												value="<%= mindiao.feb_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">3月 (Mar)</label>
+											<input type="number" class="form-control" name="mar_value"
+												value="<%= mindiao.mar_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">4月 (Apr)</label>
+											<input type="number" class="form-control" name="apr_value"
+												value="<%= mindiao.apr_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">5月 (May)</label>
+											<input type="number" class="form-control" name="may_value"
+												value="<%= mindiao.may_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">6月 (Jun)</label>
+											<input type="number" class="form-control" name="jun_value"
+												value="<%= mindiao.jun_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">7月 (Jul)</label>
+											<input type="number" class="form-control" name="jul_value"
+												value="<%= mindiao.jul_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">8月 (Aug)</label>
+											<input type="number" class="form-control" name="aug_value"
+												value="<%= mindiao.aug_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">9月 (Sep)</label>
+											<input type="number" class="form-control" name="sep_value"
+												value="<%= mindiao.sep_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">10月 (Oct)</label>
+											<input type="number" class="form-control" name="oct_value"
+												value="<%= mindiao.oct_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">11月 (Nov)</label>
+											<input type="number" class="form-control" name="nov_value"
+												value="<%= mindiao.nov_value %>" min="0" required>
+										</div>
+										<div class="col-md-3 mb-3">
+											<label class="form-label">12月 (Dec)</label>
+											<input type="number" class="form-control" name="dec_value"
+												value="<%= mindiao.dec_value %>" min="0" required>
+										</div>
+									</div>
+	
+									<div class="form-group mt-3">
+										<button type="submit" class="btn btn-primary mr-2">
+											<i class="mdi mdi-content-save mr-1"></i>更新數據
+										</button>
+										<button type="reset" class="btn btn-outline-secondary">
+											<i class="mdi mdi-refresh mr-1"></i>重設
+										</button>
+										<a href="/admin/allmindiao/" class="btn btn-outline-danger ml-2">
+											<i class="mdi mdi-close mr-1"></i>取消
+										</a>
+										<a href="/admin/delMindiao/<%= mindiao.id %>" class="btn btn-outline-danger ml-2">
+											<i class="mdi mdi-close mr-1"></i>刪除
+										</a>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+	
+					<!-- 數據預覽區域 -->
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header bg-info text-white">
+								<h5 class="card-title mb-0">
+									<i class="mdi mdi-eye mr-2"></i>
+									數據預覽
+								</h5>
+							</div>
+							<div class="card-body">
+								<!-- 統計摘要 -->
+								<div class="mb-4">
+									<h6>統計摘要</h6>
+									<div class="row text-center">
+										<div class="col-6 mb-2">
+											<small class="text-muted d-block">年度總和</small>
+											<span class="h5 text-primary" id="previewTotal">0</span>
+										</div>
+										<div class="col-6 mb-2">
+											<small class="text-muted d-block">月平均</small>
+											<span class="h5 text-success" id="previewAvg">0</span>
+										</div>
+										<div class="col-6 mb-2">
+											<small class="text-muted d-block">最高值</small>
+											<span class="h5 text-warning" id="previewMax">0</span>
+										</div>
+										<div class="col-6 mb-2">
+											<small class="text-muted d-block">最低值</small>
+											<span class="h5 text-danger" id="previewMin">0</span>
+										</div>
+									</div>
+								</div>
+
+								<!-- 當前數據快照 -->
+								<div>
+									<h6>當前數據</h6>
+									<div class="table-responsive">
+										<table class="table table-sm table-bordered">
+											<thead>
+												<tr class="text-center">
+													<th>月份</th>
+													<th>數值</th>
+												</tr>
+											</thead>
+											<tbody id="previewTable">
+												<!-- 由 JavaScript 動態生成 -->
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<script src="/static/js/chart.js"></script>
+	<script>
+		// 初始化預覽功能
+		document.addEventListener('DOMContentLoaded', function () {
+			initializePreview();
+			setupFormListeners();
+		});
+
+		function initializePreview() {
+			// 初始載入當前數據
+			updatePreview();
+
+			// 初始化圖表
+			initPreviewChart();
+		}
+
+		function setupFormListeners() {
+			// 監聽所有數字輸入框的變化
+			const numberInputs = document.querySelectorAll('input[type="number"]');
+			numberInputs.forEach(input => {
+				input.addEventListener('input', updatePreview);
+			});
+
+			// 監聽表單名稱變化
+			document.querySelector('input[name="chart_name"]').addEventListener('input', function () {
+				document.querySelector('.card-header h5').textContent = this.value || '編輯數據表單';
+			});
+		}
+
+		function updatePreview() {
+			const values = [
+				parseInt(document.querySelector('input[name="jan_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="feb_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="mar_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="apr_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="may_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="jun_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="jul_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="aug_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="sep_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="oct_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="nov_value"]').value) || 0,
+				parseInt(document.querySelector('input[name="dec_value"]').value) || 0
+			];
+
+			// 計算統計數據
+			const total = values.reduce((a, b) => a + b, 0);
+			const avg = (total / values.length).toFixed(1);
+			const max = Math.max(...values);
+			const min = Math.min(...values);
+
+			// 更新統計摘要
+			document.getElementById('previewTotal').textContent = total;
+			document.getElementById('previewAvg').textContent = avg;
+			document.getElementById('previewMax').textContent = max;
+			document.getElementById('previewMin').textContent = min;
+
+			// 更新數據表格
+			updatePreviewTable(values);
+
+			// 更新圖表
+			updatePreviewChart(values);
+		}
+
+		function updatePreviewTable(values) {
+			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+			const tableBody = document.getElementById('previewTable');
+			tableBody.innerHTML = '';
+
+			values.forEach((value, index) => {
+				const row = document.createElement('tr');
+				row.className = 'text-center';
+
+				const monthCell = document.createElement('td');
+				monthCell.textContent = months[index];
+
+				const valueCell = document.createElement('td');
+				valueCell.textContent = value;
+				valueCell.className = getValueClass(value, Math.max(...values), Math.min(...values));
+
+				row.appendChild(monthCell);
+				row.appendChild(valueCell);
+				tableBody.appendChild(row);
+			});
+		}
+
+		function getValueClass(value, max, min) {
+			if (value === max) return 'text-success font-weight-bold';
+			if (value === min) return 'text-danger font-weight-bold';
+			if (value > (max + min) / 2) return 'text-primary';
+			return '';
+		}
+
+		let previewChart = null;
+
+		function initPreviewChart() {
+			const ctx = document.getElementById('previewChart').getContext('2d');
+			previewChart = new Chart(ctx, {
+				type: 'line',
+				data: {
+					labels: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+					datasets: [{
+						label: '月度數據',
+						data: [],
+						borderColor: '#007bff',
+						backgroundColor: 'rgba(0, 123, 255, 0.1)',
+						borderWidth: 2,
+						fill: true,
+						tension: 0.4
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					plugins: {
+						legend: { display: false }
+					},
+					scales: {
+						x: {
+							grid: { display: false }
+						},
+						y: {
+							beginAtZero: true
+						}
+					}
+				}
+			});
+		}
+
+		function updatePreviewChart(values) {
+			if (previewChart) {
+				previewChart.data.datasets[0].data = values;
+				previewChart.update();
+			}
+		}
+
+		// 表單提交確認
+		document.querySelector('form').addEventListener('submit', function (e) {
+			const confirmed = confirm('確定要更新這些數據嗎？');
+			if (!confirmed) {
+				e.preventDefault();
+			}
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mysql
+    env_file:
+      - .env.production
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./logs:/app/logs
+      - ./public/uploads:/app/public/uploads
+      - ./public/xlsxs:/app/public/xlsxs
+      - ./public/connect:/app/public/connect   # 持久化聯絡表單
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - default
+      - shared-ai
+
+  mysql:
+    image: mysql:8
+    ports:
+      - "3307:3306"          # 若本機 3306 未被佔用，可改回 3306:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: kitkit111
+      MYSQL_DATABASE: my_data
+    restart: unless-stopped     # 建議改用 always 或 unless-stopped
+    networks:
+      - default
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: zuopin_my-phpmyadmin
+    ports:
+      - "8082:80"
+    environment:
+      - PMA_HOST=mysql
+      - PMA_USER=root
+      - PMA_PASSWORD=kitkit111
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    networks:
+      - default
+
+volumes:
+  mysql_data:
+
+networks:
+  default:
+  shared-ai:
+    external: true

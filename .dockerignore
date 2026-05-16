@@ -1,0 +1,50 @@
+# 環境變數檔案（避免把本機密碼包進映像）
+.env
+.env.
+!.env.production
+
+# Node 相依套件（由 docker build 時重新安裝）
+node_modules
+
+# 日誌與暫存
+logs
+.log
+npm-debug.log
+
+# 版控目錄與檔案
+.git
+.gitignore
+.gitattributes
+
+# Docker 自己
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose..yml
+
+# 本機測試／暫存檔案
+.md
+README
+LICENSE
+
+# 編輯器設定
+.vscode
+.idea
+.swp
+.swo
+~
+
+# 作業系統雜檔
+Thumbs.db
+.DS_Store
+
+# 上傳暫存目錄（保留結構即可，不需要把測試檔案包進去）
+publicuploads
+!publicuploads.gitkeep
+publicxlsxs
+!publicxlsxs.gitkeep
+
+# 其他不需要的腳本或測試
+test
+tests
+coverage

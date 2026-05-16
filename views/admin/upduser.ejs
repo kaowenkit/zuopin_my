@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<title>Update_User</title>
+	<!-- base:css -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+	<!-- endinject --> 
+	<!-- plugin css for this page -->
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+	<!-- End plugin css for this page -->
+	<!-- inject:css -->
+	<link type="text/css" href="/static/css/vertical-layout-light/style.css" rel="stylesheet" />
+	<!-- endinject -->
+	<link rel="shortcut icon" href="/static/images/logo1.svg" type="image/x-icon" />
+</head>
+<body>
+	<%- include('./../../temp/admin/header.ejs') %>
+	<%- include('./../../temp/admin/sliderbar.ejs') %>
+	<!-- ------------------------------------------------------------------------------------------------------------------ -->
+	<div class="col-md-4 grid-margin stretch-card">
+		<div class="table-responsive">
+			<h2 class="card-title">Update_User</h2>
+			<form style='margin:1% 5% 2% 5%;' action='/admin/upduser/<%= users.sid %>' method='post' enctype="multipart/form-data">
+				編號sid : <input class='form-control' type='text' value='<%= users.sid %>' name="sad" readonly="true" /><br/>
+				姓名 : <input class='form-control' type='text' name='FirstName' value='<%= users.FirstName %>' /><br/>
+				姓氏 : <input class='form-control' type='text' name='LastName' value='<%= users.LastName %>'/><br/>	
+				年紀 : <input class='form-control' type='text' name='age' value='<%= users.age %>' /><br/>
+				性別 :   <input type='radio' name='sex' value='male' <% if(users.sex=='male'){ %> checked <% } %>/>男性
+						 <input type='radio' style='margin-left:8px;' name='sex' value='female' <% if(users.sex=='female'){ %> checked <% } %> />
+						 女性<br/><br/>
+				新增時間 : <input class='form-control' type='text' value='<%= users.createdAt %>'  readonly="true" /><br/>
+				修改頭像 : <input class='form-control'  style='border:none;' type='file' 
+				value="<%= users.src %>" accept=".jpg,.jpeg,.png,.gif" onchange="validateFile(this)" name='src'/>
+				<div><img style='width:50px;height:50px;' src='/static/uploads/<%= users.src %>'/></div><br/>
+				<input class='btn btn-primary' type='submit' value='修改' />
+			</form>
+		</div>												
+	</div>
+	<!-- container-scroller -->
+	<!-- base:js -->
+	<script src="/static/vendors/js/vendor.bundle.base.js"></script>
+	<!-- endinject -->
+	<!-- inject:js -->
+	<script src="/static/js/off-canvas.js"></script>
+	<script src="/static/js/hoverable-collapse.js"></script>
+	<script src="/static/js/template.js"></script>
+	<script src="/static/js/settings.js"></script>
+	<script src="/static/js/todolist.js"></script>
+	<!-- endinject -->
+	<script>    
+		function validateFile(input) {
+			const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif'];
+			const fileExt = input.value.split('.').pop().toLowerCase();
+			if (!allowedExtensions.includes('.' + fileExt)) {
+				alert('只支持 JPG, JPEG, PNG 和 GIF 格式的圖片！');
+				input.value = '';
+			}
+		}
+	</script>
+</body>
+</html>

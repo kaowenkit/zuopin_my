@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+	<meta charset="UTF-8">
+	<title>Register</title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo1.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	<style>
+		#sid-tip{display:none;}
+	</style>
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+    <div style='margin:0 40% 5% 40%;'>
+		<form action='' method='post'>
+			<h1>我要註冊</h1>
+			<b>學號 : </b>
+			<input type='number' class="form-control" name='sid' placeholder='請輸入學號' id='sida' />
+			<div id='sid-tip' class="form-control"></div><br/>
+			<b>姓名 : </b>
+			<input type='text' class="form-control" name='username' placeholder='請輸入帳號姓名' /><br/>
+			<b>姓氏 : </b>
+			<input type='text' class="form-control" name='usernamel' placeholder='請輸入帳號姓氏' /><br/>
+			<b>密碼 : </b>
+			<input type='text' class="form-control" name='password' placeholder='請輸入帳號密碼' /><br/>
+			<b>年紀 : </b>
+			<input type='text' class="form-control" name='age' placeholder='請輸入年紀' /><br/>
+			<b>性別:</b>  
+			<input type='radio' name='sex' value='male'/>男性
+			<input type='radio' style='margin-left:8px;' name='sex' value='female' checked />女性<br/><br/>
+			<input type="submit"  class="subscribe" value='提交註冊' />
+		</form>
+	</div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<script>
+		$("input[name='sid']").keyup(function(){
+			var sid = parseInt($("#sida").val());
+			if(((sid<=99999)||(sid>=1000000))||(!sid)||isNaN(sid)){
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"}).html("學號 : "+$('input[name=sid]').val()+" 無法使用 !").show();
+				return;
+			}
+			$.ajax({
+				url    :'/addregister/'+sid,
+				type   :'propfind',
+				success:(data)=>{
+					if(data.result=='1'){
+						$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"}).html("學號 : "+$('input[name=sid]').val()+" 已被使用 !").show();
+						return;							
+					}else{
+						$('#sid-tip').css({"display":"block","backgroundColor":"rgba(0,150,0,0.1)"}).html("學號 : "+sid+" 允許使用 !").show();
+					}
+				}
+			});
+		});
+	</script>	
+	<%- include('../temp/foot.ejs') %>
+	</body>
+</html>

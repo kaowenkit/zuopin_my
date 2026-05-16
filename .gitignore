@@ -1,0 +1,32 @@
+# 依賴套件
+node_modules
+
+# 環境變數檔案（包含密碼）
+.env
+.env.*
+!.env.production
+
+# 日誌目錄與檔案
+logs
+*.log
+npm-debug.log*
+
+# 上傳檔案（保留目錄結構，但不追蹤內容）
+public/uploads/*
+!public/uploads/.gitkeep
+public/xlsxs/*
+!public/xlsxs/.gitkeep
+public/connect/*
+!public/connect/.gitkeep
+
+# Docker 相關檔案（若你需要將 compose 也上傳，可移除下面幾行）
+# docker-compose.yml （通常建議保留，這裡僅示範）
+# Dockerfile
+
+# 作業系統暫存檔
+Thumbs.db
+.DS_Store
+
+# 編輯器設定
+.vscode
+.idea

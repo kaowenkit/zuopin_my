@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>上傳文件</title>
+    <link rel="icon" type="image/png" href="/static/uploads/favicon.ico">
+    <link rel="stylesheet" href="/static/style/style.css" type="text/css">
+</head>
+<body>
+    <%- include('../temp/header.ejs') %>
+    <div id="contents">
+        <div class="clearfix">
+            <%- include('../temp/about-sidebar.ejs') %>
+            <div class="main">
+                <h1 class="card-title">上傳文件</h1>
+                <form action="/upload/" method="post" enctype="multipart/form-data">
+                    <input type="file" name="data1" accept=".xlsx" onchange="validateFile(this)" required /><br /><br />
+                    <input type="submit" class="subscribe" value="上傳" />
+                </form>
+            </div>
+        </div>
+    </div>
+    <%- include('../temp/foot.ejs') %>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+    <script>
+        function validateFile(input) {
+            const allowedExtensions = ['.xlsx'];
+            const fileExt = input.value.split('.').pop().toLowerCase();
+            if (!allowedExtensions.includes('.' + fileExt) || input.files.length === 0) {
+                alert('只支持 XLSX 格式的文件,且不得為空！');
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>

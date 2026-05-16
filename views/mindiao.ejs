@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數據圖表展示</title>
+    <link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+    <link rel="stylesheet" href="/static/style/style.css" type="text/css">
+    <style>
+        .chart-container {
+            width: 90%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .data-table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include('../temp/header.ejs') %>
+
+    <div class="chart-container">
+        <div class="chart-title">月度數據統計圖表</div>
+        <canvas id="dynamicBarChart"></canvas>
+    </div>
+
+    <% if (chartData && chartData.length> 0) { %>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>圖表名稱</th>
+                    <th>一月</th>
+                    <th>二月</th>
+                    <th>三月</th>
+                    <th>四月</th>
+                    <th>五月</th>
+                    <th>六月</th>
+                    <th>七月</th>
+                    <th>八月</th>
+                    <th>九月</th>
+                    <th>十月</th>
+                    <th>十一月</th>
+                    <th>十二月</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% chartData.forEach(function(item) { %>
+                    <tr>
+                        <td>
+                            <%= item.chart_name %>
+                        </td>
+                        <td>
+                            <%= item.jan_value %>
+                        </td>
+                        <td>
+                            <%= item.feb_value %>
+                        </td>
+                        <td>
+                            <%= item.mar_value %>
+                        </td>
+                        <td>
+                            <%= item.apr_value %>
+                        </td>
+                        <td>
+                            <%= item.may_value %>
+                        </td>
+                        <td>
+                            <%= item.jun_value %>
+                        </td>
+                        <td>
+                            <%= item.jul_value %>
+                        </td>
+                        <td>
+                            <%= item.aug_value %>
+                        </td>
+                        <td>
+                            <%= item.sep_value %>
+                        </td>
+                        <td>
+                            <%= item.oct_value %>
+                        </td>
+                        <td>
+                            <%= item.nov_value %>
+                        </td>
+                        <td>
+                            <%= item.dec_value %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <div style="text-align: center; margin: 20px; color: #666;">
+            暫無數據，請先添加圖表數據
+        </div>
+    <% } %>
+
+    <script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+    <script src="/static/js/publicChart.js"></script>
+    <script src="/static/js/chart.js"></script>
+    <%- include('../temp/foot.ejs') %>
+</body>
+</html>

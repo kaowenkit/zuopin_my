@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title><%= username %></title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo.svg">
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css">
+	<style>
+		#sid-tip{display:none;}
+	</style>
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div id="contents">
+		<div class="clearfix">
+			<%- include('../temp/add-slider.ejs') %>
+			<div class="main">
+				<h2>AddUser</h2><br/>
+				<form action='?' method='post' style='margin-left:20px;width:60%;' enctype='multipart/form-data'>
+					學號:<input class='form-control' type='number' name='sid' id='sida'/>						
+						<div class='form-control' id='sid-tip'></div><br/>
+					姓名:<input class='form-control' type='text' name='FirstName' /><br/>
+					姓氏:<input class='form-control' type='text' name='LastName' /><br/>
+					年紀:<input class='form-control' type='text' name='age' /><br/>
+					性別:<input type='radio' name='sex' value='male'/>男性
+						<input type='radio' style='margin-left:8px;' name='sex' value='female' checked />女性<br/><br/>
+						<input type='submit' value='新增' />					
+				</form>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<script>
+		$("input[name='sid']").keyup(function(){
+			var sid = parseInt($("#sida").val());
+			if(((sid<=99999)||(sid>=1000000))||(!sid)||isNaN(sid)){
+				$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"}).html("學號 : "+$('input[name=sid]').val()+" 無法使用 !").show();
+				return;
+			}
+			$.ajax({
+				url    :'/adduser/'+sid,
+				type   :'propfind',
+				success:(data)=>{
+					if(data.result=='1'){
+						$('#sid-tip').css({"display":"block","backgroundColor":"rgba(150,0,0,0.1)"}).html("學號 : "+$('input[name=sid]').val()+" 已被使用 !").show();
+						return;							
+					}else{
+						$('#sid-tip').css({"display":"block","backgroundColor":"rgba(0,150,0,0.1)"}).html("學號 : "+sid+" 允許使用 !").show();
+					}
+				}
+			});
+		})
+	</script>
+	<%- include('../temp/foot.ejs') %>
+</body>
+</html>

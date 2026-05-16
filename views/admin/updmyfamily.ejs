@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<title>Update_MyHomes</title>
+		<!-- base:css -->
+		<link rel="stylesheet" type="text/css" href="/static/vendors/typicons.font/font/typicons.css">
+		<link rel="stylesheet" type="text/css" href="/static/vendors/css/vendor.bundle.base.css">
+		<!-- endinject --> 
+		<!-- plugin css for this page -->
+		<link rel="stylesheet" type="text/css" href="/static/vendors/select2/select2.min.css">
+		<link rel="stylesheet" type="text/css" href="/static/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+		<!-- End plugin css for this page -->
+		<!-- inject:css -->
+		<link rel="stylesheet" href="/static/css/vertical-layout-light/style.css">
+		<!-- endinject -->
+		<link rel="shortcut icon" href="/static/images/logo1.svg" />
+	</head>
+	<body>
+		<%- include('./../../temp/admin/header.ejs') %>
+		<%- include('./../../temp/admin/sliderbar.ejs') %>
+<!-- ------------------------------------------------------------------------------------------------------------------ -->
+		<div class="col-md-4 grid-margin stretch-card">
+			<div class="table-responsive">
+				<h2 class="card-title">Update_MyHomes</h2>
+				<form style='margin:1% 5% 2% 5%;' action=' ' method='post'>
+					編號sid : <input class='form-control' type='text' value='<%= homes.sid %>' readonly="true" /><br/>
+					姓名 : <input class='form-control' type='text' name='name' value='<%= homes.name %>' /><br/>
+					年齡 : <input class='form-control' type='text' name='age' value='<%= homes.age %>' /><br/>
+					性別 :  	<input type='radio' name='sex' value='male' <% if(homes.sex=='male'){ %> checked <% } %>/>男性    
+							<input type='radio' style='margin-left:8px;' name='sex' value='female' <% if(homes.sex=='female'){ %> checked <% } %> />
+					女性<br/><br/>
+					新增時間 : <input class='form-control' type='text' value='<%= homes.createdAt %>' readonly="true" /><br/>
+					<input class='btn btn-primary' type='submit' value='修改' />
+				</form>											
+			</div>
+		</div>
+		<!-- container-scroller -->
+		<!-- base:js -->
+		<script src="/static/vendors/js/vendor.bundle.base.js"></script>
+		<!-- endinject -->
+		<!-- inject:js -->
+		<script src="/static/js/off-canvas.js"></script>
+		<script src="/static/js/hoverable-collapse.js"></script>
+		<script src="/static/js/template.js"></script>
+		<script src="/static/js/settings.js"></script>
+		<script src="/static/js/todolist.js"></script>
+		<!-- endinject -->
+	</body>
+</html>

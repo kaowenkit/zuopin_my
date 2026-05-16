@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+	<meta charset="UTF-8">
+	<title>Singlepost</title>
+	<link rel="icon" type="image/png" href="/static/uploads/logo1.svg" />
+	<link rel="stylesheet" href="/static/style/style.css" type="text/css" />
+</head>
+<body>
+	<%- include('../temp/header.ejs') %>
+	<div id="contents">
+		<div class="clearfix">
+			<%- include('../temp/news-sidebar.ejs') %>
+			<div class="main">
+				<div class="images">
+					<img src="/static/uploads/<%= news.src %>" alt="Img" height="237" width="205">
+				</div>
+				<div class="details">
+					<p class="info">
+						<%= news.createdAt %><br/><span class="author">記者:<%= news.editor %></span>
+					</p>
+					<h2><%= news.title %></h2>
+					<p>
+						<%= news.story %>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript" src="/static/js/jquery-3.7.1.min.js"></script>
+	<%- include('../temp/foot.ejs') %>
+</body>
+</html>

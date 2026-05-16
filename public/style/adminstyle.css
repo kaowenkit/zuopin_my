@@ -1,0 +1,70 @@
+body {
+	background: #ffb744 url(../images/bg-body.jpg);
+	font-family: 微軟正黑體;
+	margin: 0;
+	padding:0;
+}
+#background {
+	background: url(../images/bg-pattern.jpg);
+	top: 0px;
+	left: 0px;
+	width: 12%;
+	height: 100%;
+}
+#page {
+	height: 100%;
+}
+/*------------------------------ Sprites ------------------------------*/
+#navigation li, #navigation li a:hover, #navigation li.selected a {
+	background-image: url(../images/bg-menu.png);
+}
+/*------------------------------ HEADER ------------------------------*/
+/** Navigation **/
+#navigation {
+	height: 50px;
+	width: 100%;
+	padding: 1px;
+}
+#navigation ul {
+	width: 100%;
+	list-style: none;
+	background: url(../images/bg-ul.png);
+}
+#navigation li {
+	height: 49px;
+	width: 100%;
+	padding-left: 3px;
+	margin-left: 0;
+	text-align: center;
+	background: url(../images/bg-ul.png);
+}
+#navigation li:first-child {
+	background: none;
+	margin-left: 0;
+	padding-left: 0;
+	width: 100%;
+}
+#navigation li a {
+	color: #fff;
+	display: block;
+	font: bold 14px/48px Arial, Helvetica, sans-serif;
+	height: 49px;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+#navigation li a:hover {
+	background-position: 0 -59px;
+	color: #6d6157;
+}
+#navigation li.selected a {
+	background-position: 0 0;
+	color: #e4e1bd;
+}
+#top{
+	width: 88%;
+	height: 50px;
+	background: yellow;
+	left: 12%;
+	top:0;
+	position:absolute;
+}
